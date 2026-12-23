@@ -1,0 +1,865 @@
+// NatCadStudios platform schema.
+// Table names are snake_case so the Python engineering worker can query them directly.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Identity & access
+// ─────────────────────────────────────────────────────────────
+
+enum Role {
+  ADMIN
+  ENGINEER
+  CLIENT
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String?   @map("password_hash")
+  role         Role      @default(CLIENT)
+  organisation String?
+  phone        String?
+  active       Boolean   @default(true)
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  sessions       Session[]
+  inviteTokens   InviteToken[]
+  memberships    ProjectMember[]
+  enquiries      Enquiry[]       @relation("EnquiryClient")
+  assignedEnq    Enquiry[]       @relation("EnquiryAssignee")
+  auditLogs      AuditLog[]
+  messages       Message[]
+  uploadedFiles  StoredFile[]
+  savedViews     SavedView[]
+
+  @@map("users")
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique @map("token_hash")
+  userId     String   @map("user_id")
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime @map("expires_at")
+  ip         String?
+  userAgent  String?  @map("user_agent")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([userId])
+  @@map("sessions")
+}
+
+/// One-time tokens for account activation (client invites) and password resets.
+model InviteToken {
+  id        String    @id @default(cuid())
+  tokenHash String    @unique @map("token_hash")
+  userId    String    @map("user_id")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  purpose   String    @default("ACTIVATE") // ACTIVATE | RESET
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("invite_tokens")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Files (private object storage; bytes live in the storage driver)
+// ─────────────────────────────────────────────────────────────
+
+model StoredFile {
+  id           String   @id @default(cuid())
+  key          String   @unique // storage-driver key, never exposed publicly
+  originalName String   @map("original_name")
+  mimeType     String   @map("mime_type")
+  size         Int
+  sha256       String
+  /// ENQUIRY_REFERENCE | MODEL_SOURCE | MODEL_VIEWER | MESH | RESULT_FIELD | SOLVER_LOG | TEST_EVIDENCE | REPORT | DELIVERABLE | IMAGE | OTHER
+  kind         String
+  /// PRIVATE files require an authorised session. PUBLIC files (portfolio media, public demo models) may be served to anyone.
+  visibility   String   @default("PRIVATE")
+  uploadedById String?  @map("uploaded_by_id")
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  projectId    String?  @map("project_id")
+  project      Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  enquiryFiles EnquiryFile[]
+
+  @@index([projectId])
+  @@map("stored_files")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Enquiries → consultation → quotation → commission
+// ─────────────────────────────────────────────────────────────
+
+enum EnquiryStatus {
+  NEW
+  UNDER_REVIEW
+  INFO_REQUESTED
+  CONSULTATION
+  QUOTATION_SENT
+  AWAITING_APPROVAL
+  APPROVED
+  DECLINED
+  CONVERTED
+}
+
+model Enquiry {
+  id                  String        @id @default(cuid())
+  reference           String        @unique // e.g. NCS-2026-4F7K2Q
+  status              EnquiryStatus @default(NEW)
+  projectName         String        @map("project_name")
+  organisation        String?
+  contactName         String        @map("contact_name")
+  email               String
+  phone               String?
+  industry            String
+  discipline          String
+  category            String
+  problem             String
+  description         String
+  modellingWork       String?       @map("modelling_work")
+  simulationWork      String?       @map("simulation_work")
+  testingWork         String?       @map("testing_work")
+  materialsConditions String?       @map("materials_conditions")
+  deadline            String?
+  budgetRange         String?       @map("budget_range")
+  deliverables        String?
+  notes               String?
+  /// Internal assessment — never shown to the client.
+  feasibility         String?       // NOT_ASSESSED | FEASIBLE | FEASIBLE_WITH_CONDITIONS | NOT_FEASIBLE
+  feasibilityNotes    String?       @map("feasibility_notes")
+  scopeSummary        String?       @map("scope_summary")
+  decisionById        String?       @map("decision_by_id")
+  decisionAt          DateTime?     @map("decision_at")
+  declineReason       String?       @map("decline_reason")
+  clientUserId        String?       @map("client_user_id")
+  clientUser          User?         @relation("EnquiryClient", fields: [clientUserId], references: [id], onDelete: SetNull)
+  assigneeId          String?       @map("assignee_id")
+  assignee            User?         @relation("EnquiryAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  submittedIp         String?       @map("submitted_ip")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+
+  files          EnquiryFile[]
+  consultations  Consultation[]
+  quotations     Quotation[]
+  messages       Message[]
+  events         EnquiryEvent[]
+  project        Project?
+
+  @@index([status])
+  @@map("enquiries")
+}
+
+model EnquiryFile {
+  id        String     @id @default(cuid())
+  enquiryId String     @map("enquiry_id")
+  enquiry   Enquiry    @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  fileId    String     @map("file_id")
+  file      StoredFile @relation(fields: [fileId], references: [id], onDelete: Cascade)
+
+  @@map("enquiry_files")
+}
+
+/// Status changes, internal notes, info requests — the enquiry timeline.
+model EnquiryEvent {
+  id        String   @id @default(cuid())
+  enquiryId String   @map("enquiry_id")
+  enquiry   Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  actorId   String?  @map("actor_id")
+  /// STATUS_CHANGE | INTERNAL_NOTE | INFO_REQUEST | CLIENT_REPLY | CONSULTATION | QUOTATION | ASSIGNMENT | CONVERSION | EMAIL
+  type      String
+  fromStatus String? @map("from_status")
+  toStatus   String? @map("to_status")
+  body      String?
+  internal  Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([enquiryId])
+  @@map("enquiry_events")
+}
+
+model Consultation {
+  id          String   @id @default(cuid())
+  enquiryId   String   @map("enquiry_id")
+  enquiry     Enquiry  @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  scheduledAt DateTime @map("scheduled_at")
+  durationMin Int      @default(45) @map("duration_min")
+  mode        String   @default("VIDEO") // VIDEO | PHONE | ON_SITE
+  location    String?
+  status      String   @default("SCHEDULED") // SCHEDULED | COMPLETED | CANCELLED
+  agenda      String?
+  outcome     String?
+  createdById String?  @map("created_by_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("consultations")
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+  WITHDRAWN
+}
+
+model Quotation {
+  id            String          @id @default(cuid())
+  enquiryId     String          @map("enquiry_id")
+  enquiry       Enquiry         @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  version       Int
+  status        QuotationStatus @default(DRAFT)
+  currency      String          @default("GBP")
+  /// [{ description, quantity, unitPrice }] — prices in minor units (pence/cents)
+  lineItems     Json            @map("line_items")
+  totalMinor    Int             @map("total_minor")
+  estimatedCostMinor Int?       @map("estimated_cost_minor") // internal cost estimate
+  timelineWeeks Int?            @map("timeline_weeks")
+  scope         String
+  assumptions   String?
+  exclusions    String?
+  validUntil    DateTime?       @map("valid_until")
+  authorisedById String?        @map("authorised_by_id")
+  sentAt        DateTime?       @map("sent_at")
+  respondedAt   DateTime?       @map("responded_at")
+  createdById   String?         @map("created_by_id")
+  createdAt     DateTime        @default(now()) @map("created_at")
+
+  @@unique([enquiryId, version])
+  @@map("quotations")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Commissioned projects
+// ─────────────────────────────────────────────────────────────
+
+enum ProjectStatus {
+  PLANNING
+  ACTIVE
+  ON_HOLD
+  IN_REVIEW
+  DELIVERED
+  CLOSED
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  code        String        @unique // e.g. NCP-0007
+  name        String
+  summary     String?
+  status      ProjectStatus @default(PLANNING)
+  industry    String
+  discipline  String
+  clientOrg   String?       @map("client_org")
+  scope       String?
+  startDate   DateTime?     @map("start_date")
+  dueDate     DateTime?     @map("due_date")
+  enquiryId   String?       @unique @map("enquiry_id")
+  enquiry     Enquiry?      @relation(fields: [enquiryId], references: [id], onDelete: SetNull)
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  members       ProjectMember[]
+  milestones    Milestone[]
+  requirements  Requirement[]
+  models        Model[]
+  studies       SimulationStudy[]
+  testPlans     TestPlan[]
+  checks        ValidationCheck[]
+  reports       Report[]
+  deliverables  Deliverable[]
+  messages      Message[]
+  updates       ProjectUpdate[]
+  files         StoredFile[]
+
+  @@map("projects")
+}
+
+enum ProjectRole {
+  LEAD
+  ENGINEER
+  CLIENT
+  CLIENT_VIEWER
+}
+
+model ProjectMember {
+  id        String      @id @default(cuid())
+  projectId String      @map("project_id")
+  project   Project     @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String      @map("user_id")
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      ProjectRole
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@unique([projectId, userId])
+  @@map("project_members")
+}
+
+model Milestone {
+  id          String    @id @default(cuid())
+  projectId   String    @map("project_id")
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  description String?
+  dueDate     DateTime? @map("due_date")
+  status      String    @default("PENDING") // PENDING | IN_PROGRESS | COMPLETE | BLOCKED
+  sortOrder   Int       @default(0) @map("sort_order")
+  completedAt DateTime? @map("completed_at")
+
+  @@map("milestones")
+}
+
+/// Posted updates visible on the project overview. internal=true hides them from clients.
+model ProjectUpdate {
+  id        String   @id @default(cuid())
+  projectId String   @map("project_id")
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  authorId  String?  @map("author_id")
+  title     String
+  body      String
+  internal  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("project_updates")
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  projectId String?  @map("project_id")
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  enquiryId String?  @map("enquiry_id")
+  enquiry   Enquiry? @relation(fields: [enquiryId], references: [id], onDelete: Cascade)
+  authorId  String?  @map("author_id")
+  author    User?    @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  body      String
+  /// internal=true messages are engineering-team only.
+  internal  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([projectId])
+  @@map("messages")
+}
+
+model Requirement {
+  id                 String   @id @default(cuid())
+  projectId          String   @map("project_id")
+  project            Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  code               String   // REQ-001
+  title              String
+  description        String?
+  category           String   @default("PERFORMANCE") // PERFORMANCE | GEOMETRY | MATERIAL | INTERFACE | REGULATORY | MANUFACTURING | OTHER
+  /// Quantitative criterion (optional): metric comparator threshold unit, e.g. max_von_mises_mpa <= 180 MPa
+  metric             String?
+  comparator         String?  // <= | < | >= | > | ==
+  threshold          Float?
+  unit               String?
+  acceptanceCriteria String?  @map("acceptance_criteria")
+  priority           String   @default("MUST") // MUST | SHOULD | COULD
+  revision           Int      @default(1)
+  status             String   @default("ACTIVE") // DRAFT | ACTIVE | SUPERSEDED
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  checks    ValidationCheck[]
+  testCases TestCase[]
+
+  @@unique([projectId, code])
+  @@map("requirements")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Engineering asset library: models & revisions
+// ─────────────────────────────────────────────────────────────
+
+model Model {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  name          String
+  description   String?
+  projectId     String?  @map("project_id")
+  project       Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  industry      String?
+  discipline    String?
+  componentType String?  @map("component_type")
+  /// NATCAD_OWNED | CLIENT_OWNED | LICENSED_THIRD_PARTY | OPEN_SOURCE | SYNTHETIC_DEMO
+  ownership     String   @default("NATCAD_OWNED")
+  licence       String?
+  attribution   String?
+  sourceUrl     String?  @map("source_url")
+  /// PRIVATE (team only) | PROJECT (project members incl. client) | PUBLIC (anyone, e.g. portfolio demo)
+  visibility    String   @default("PRIVATE")
+  tags          String[] @default([])
+  createdById   String?  @map("created_by_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  revisions     ModelRevision[]
+  portfolio     PortfolioProject[]
+
+  @@map("models")
+}
+
+enum RevisionStatus {
+  UPLOADED
+  PROCESSING
+  READY
+  FAILED
+}
+
+model ModelRevision {
+  id             String         @id @default(cuid())
+  modelId        String         @map("model_id")
+  model          Model          @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  revision       Int
+  label          String?        // e.g. "Rev B – thicker web"
+  changeNote     String?        @map("change_note")
+  sourceFileId   String         @map("source_file_id")
+  sourceFormat   String         @map("source_format") // STEP | IGES | BREP | STL | OBJ | GLB | GLTF
+  /// Tessellated GLB generated by the engine worker; one mesh node per part / B-rep face group.
+  viewerFileId   String?        @map("viewer_file_id")
+  status         RevisionStatus @default(UPLOADED)
+  units          String         @default("mm")
+  /// { min:[x,y,z], max:[x,y,z], size:[dx,dy,dz] } in model units
+  bbox           Json?
+  volume         Float?         // model units^3, only if solid/watertight
+  surfaceArea    Float?         @map("surface_area")
+  triangleCount  Int?           @map("triangle_count")
+  /// [{ id, name, kind:'solid'|'mesh', volume?, faces:[faceTag...] , children? }]
+  partTree       Json?          @map("part_tree")
+  /// true when the source is a B-rep solid the FEA pipeline can mesh (STEP/IGES/BREP)
+  feaEligible    Boolean        @default(false) @map("fea_eligible")
+  integrity      Json?          // engine geometry checks: { checks:[{name,status,detail}] }
+  processingLog  String?        @map("processing_log")
+  processedAt    DateTime?      @map("processed_at")
+  lockedBy       String?        @map("locked_by")
+  lockedAt       DateTime?      @map("locked_at")
+  createdById    String?        @map("created_by_id")
+  createdAt      DateTime       @default(now()) @map("created_at")
+
+  studies    SimulationStudy[]
+  savedViews SavedView[]
+
+  @@unique([modelId, revision])
+  @@index([status])
+  @@map("model_revisions")
+}
+
+model SavedView {
+  id         String        @id @default(cuid())
+  revisionId String        @map("revision_id")
+  revision   ModelRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  userId     String        @map("user_id")
+  user       User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name       String
+  /// { position:[x,y,z], target:[x,y,z], projection:'perspective'|'orthographic', zoom }
+  camera     Json
+  createdAt  DateTime      @default(now()) @map("created_at")
+
+  @@map("saved_views")
+}
+
+model Material {
+  id                  String   @id @default(cuid())
+  name                String   @unique
+  category            String   // METAL | POLYMER | COMPOSITE | CERAMIC | OTHER
+  youngsModulusMpa    Float    @map("youngs_modulus_mpa")
+  poissonRatio        Float    @map("poisson_ratio")
+  densityKgM3         Float    @map("density_kg_m3")
+  yieldStrengthMpa    Float?   @map("yield_strength_mpa")
+  ultimateStrengthMpa Float?   @map("ultimate_strength_mpa")
+  thermalConductivity Float?   @map("thermal_conductivity") // W/(m·K)
+  /// Where the property values come from. Typical handbook values — not certified material data.
+  source              String
+  notes               String?
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  studies SimulationStudy[]
+
+  @@map("materials")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Simulation
+// ─────────────────────────────────────────────────────────────
+
+enum StudyType {
+  STATIC_STRUCTURAL
+  MODAL
+  THERMAL_STEADY
+  CFD
+  MOTION
+}
+
+model SimulationStudy {
+  id          String        @id @default(cuid())
+  projectId   String?       @map("project_id")
+  project     Project?      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  revisionId  String        @map("revision_id")
+  revision    ModelRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  name        String
+  type        StudyType     @default(STATIC_STRUCTURAL)
+  materialId  String?       @map("material_id")
+  material    Material?     @relation(fields: [materialId], references: [id], onDelete: SetNull)
+  /// See web/src/lib/simulation/config.ts (StudyConfig). Loads/constraints reference B-rep face tags.
+  config      Json
+  /// Criteria evaluated after solve: [{ metric, comparator, threshold, unit, requirementId? }]
+  criteria    Json          @default("[]")
+  assumptions String?
+  /// Released to client project members. Unreleased work stays internal.
+  clientVisible Boolean @default(false) @map("client_visible")
+  createdById String?       @map("created_by_id")
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  jobs SimulationJob[]
+
+  @@map("simulation_studies")
+}
+
+enum JobStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+model SimulationJob {
+  id            String          @id @default(cuid())
+  studyId       String          @map("study_id")
+  study         SimulationStudy @relation(fields: [studyId], references: [id], onDelete: Cascade)
+  status        JobStatus       @default(QUEUED)
+  /// Immutable snapshot of everything the solver used (geometry revision, material, config). Traceability.
+  inputSnapshot Json            @map("input_snapshot")
+  inputHash     String          @map("input_hash")
+  solver        String?         // e.g. "natcad-fem (tet10 linear elastic)" or "CalculiX ccx"
+  solverVersion String?         @map("solver_version")
+  mesher        String?         // e.g. "gmsh 4.15.2"
+  progress      Float           @default(0) // 0..1
+  stage         String?         // MESHING | ASSEMBLING | SOLVING | POSTPROCESSING
+  log           String          @default("")
+  error         String?
+  attempts      Int             @default(0)
+  workerId      String?         @map("worker_id")
+  lockedAt      DateTime?       @map("locked_at")
+  cancelRequested Boolean       @default(false) @map("cancel_requested")
+  submittedById String?         @map("submitted_by_id")
+  queuedAt      DateTime        @default(now()) @map("queued_at")
+  startedAt     DateTime?       @map("started_at")
+  finishedAt    DateTime?       @map("finished_at")
+
+  result SimulationResult?
+
+  @@index([status])
+  @@map("simulation_jobs")
+}
+
+/// Only written by the engine worker from actual solver output.
+model SimulationResult {
+  id                  String        @id @default(cuid())
+  jobId               String        @unique @map("job_id")
+  job                 SimulationJob @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  nodeCount           Int           @map("node_count")
+  elementCount        Int           @map("element_count")
+  elementType         String        @map("element_type")
+  maxVonMisesMpa      Float?        @map("max_von_mises_mpa")
+  maxDisplacementMm   Float?        @map("max_displacement_mm")
+  minSafetyFactor     Float?        @map("min_safety_factor")
+  reactionForceN      Json?         @map("reaction_force_n") // [Rx,Ry,Rz]
+  appliedForceN       Json?         @map("applied_force_n")
+  massKg              Float?        @map("mass_kg")
+  /// Linear solve residual ||Ku-f||/||f||
+  residual            Float?
+  meshQuality         Json?         @map("mesh_quality") // { minSICN, meanSICN, poorElements }
+  /// Additional metrics keyed by metric name, all with units in the key.
+  metrics             Json
+  /// Post-processed surface field file (see engine/README "result field format")
+  fieldFileId         String?       @map("field_file_id")
+  meshFileId          String?       @map("mesh_file_id")
+  /// [{ metric, comparator, threshold, unit, value, status }]
+  criteriaEvaluation  Json?         @map("criteria_evaluation")
+  createdAt           DateTime      @default(now()) @map("created_at")
+
+  @@map("simulation_results")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Testing & validation
+// ─────────────────────────────────────────────────────────────
+
+model TestPlan {
+  id          String     @id @default(cuid())
+  projectId   String     @map("project_id")
+  project     Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title       String
+  objective   String?
+  method      String?
+  equipment   String?
+  status      String     @default("DRAFT") // DRAFT | APPROVED | IN_PROGRESS | COMPLETE
+  /// Released to client project members. Unreleased work stays internal.
+  clientVisible Boolean @default(false) @map("client_visible")
+  createdById String?    @map("created_by_id")
+  createdAt   DateTime   @default(now()) @map("created_at")
+
+  cases TestCase[]
+
+  @@map("test_plans")
+}
+
+model TestCase {
+  id                 String       @id @default(cuid())
+  planId             String       @map("plan_id")
+  plan               TestPlan     @relation(fields: [planId], references: [id], onDelete: Cascade)
+  requirementId      String?      @map("requirement_id")
+  requirement        Requirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  code               String       // TC-001
+  title              String
+  procedure          String
+  acceptanceCriteria String       @map("acceptance_criteria")
+  comparator         String?
+  threshold          Float?
+  unit               String?
+  sortOrder          Int          @default(0) @map("sort_order")
+
+  records TestRecord[]
+
+  @@map("test_cases")
+}
+
+/// A recorded physical (or bench) test execution. Entered by engineers; evidence files attached.
+model TestRecord {
+  id             String    @id @default(cuid())
+  caseId         String    @map("case_id")
+  testCase       TestCase  @relation(fields: [caseId], references: [id], onDelete: Cascade)
+  measuredValue  Float?    @map("measured_value")
+  unit           String?
+  result         String    // PASSED | FAILED | WARNING | NOT_EVALUATED
+  evidenceFileId String?   @map("evidence_file_id")
+  conditions     String?
+  notes          String?
+  performedById  String?   @map("performed_by_id")
+  performedAt    DateTime  @map("performed_at")
+  createdAt      DateTime  @default(now()) @map("created_at")
+
+  @@map("test_records")
+}
+
+enum CheckStatus {
+  PASSED
+  FAILED
+  WARNING
+  NOT_EVALUATED
+}
+
+model ValidationCheck {
+  id               String       @id @default(cuid())
+  projectId        String       @map("project_id")
+  project          Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  requirementId    String?      @map("requirement_id")
+  requirement      Requirement? @relation(fields: [requirementId], references: [id], onDelete: SetNull)
+  name             String
+  /// GEOMETRY_INTEGRITY | UNITS | INTERFERENCE | MATERIAL | MESH_QUALITY | BOUNDARY_CONDITIONS | CONVERGENCE | REQUIREMENT | TEST_ACCEPTANCE | TRACEABILITY
+  category         String
+  /// AUTOMATED (software check) | SOLVER (derived from solver output) | PHYSICAL_TEST (recorded test) | ENGINEERING_REVIEW (human)
+  source           String
+  status           CheckStatus  @default(NOT_EVALUATED)
+  evidence         String?
+  /// { type:'SIMULATION_JOB'|'TEST_RECORD'|'MODEL_REVISION'|'FILE', id }
+  evidenceRef      Json?        @map("evidence_ref")
+  measuredValue    Float?       @map("measured_value")
+  threshold        Float?
+  comparator       String?
+  unit             String?
+  reviewerId       String?      @map("reviewer_id")
+  /// Set when an engineer reviews/annotates the check (web workspace).
+  reviewedAt       DateTime?    @map("reviewed_at")
+  notes            String?
+  correctiveAction String?      @map("corrective_action")
+  /// Released to client project members. Unreleased work stays internal.
+  clientVisible Boolean @default(false) @map("client_visible")
+  evaluatedAt      DateTime?    @map("evaluated_at")
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+
+  @@map("validation_checks")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Reports & deliverables
+// ─────────────────────────────────────────────────────────────
+
+model Report {
+  id           String    @id @default(cuid())
+  projectId    String    @map("project_id")
+  project      Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title        String
+  type         String    @default("SIMULATION") // SIMULATION | VALIDATION | TEST | PROJECT_SUMMARY
+  status       String    @default("DRAFT") // DRAFT | APPROVED | RELEASED
+  fileId       String?   @map("file_id")
+  /// What the report was generated from: { jobIds:[], checkIds:[], revisionIds:[] }
+  sources      Json
+  createdById  String?   @map("created_by_id")
+  approvedById String?   @map("approved_by_id")
+  approvedAt   DateTime? @map("approved_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@map("reports")
+}
+
+model Deliverable {
+  id           String    @id @default(cuid())
+  projectId    String    @map("project_id")
+  project      Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  title        String
+  description  String?
+  fileId       String    @map("file_id")
+  kind         String    @default("FILE") // CAD | DRAWING | REPORT | EXPORT | FILE
+  released     Boolean   @default(false)
+  releasedAt   DateTime? @map("released_at")
+  releasedById String?   @map("released_by_id")
+  createdById  String?   @map("created_by_id")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@map("deliverables")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Public content (managed in admin)
+// ─────────────────────────────────────────────────────────────
+
+model Service {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  summary      String
+  body         String
+  group        String   // DESIGN | ANALYSIS | VALIDATION | DOCUMENTATION | SECTOR | SOFTWARE | DIGITAL
+  /// IMPLEMENTED (platform executes it) | MANUAL (delivered by engineers with external tools) | PLANNED (future integration)
+  availability String
+  availabilityNote String? @map("availability_note")
+  deliverables String[] @default([])
+  sortOrder    Int      @default(0) @map("sort_order")
+  published    Boolean  @default(true)
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("services")
+}
+
+model Industry {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  name            String
+  summary         String
+  body            String
+  useCases        String[] @default([]) @map("use_cases")
+  simulationTypes String[] @default([]) @map("simulation_types")
+  workflow        String[] @default([])
+  sortOrder       Int      @default(0) @map("sort_order")
+  published       Boolean  @default(true)
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  @@map("industries")
+}
+
+model PortfolioProject {
+  id            String   @id @default(cuid())
+  slug          String   @unique
+  title         String
+  summary       String
+  industry      String   // Industry.slug
+  disciplines   String[] @default([])
+  projectTypes  String[] @default([]) @map("project_types") // CAD_MODELLING | SIMULATION | VALIDATION_TESTING | PRODUCT_DEVELOPMENT | ROBOTICS | MATERIAL_ANALYSIS | BIOMEDICAL
+  /// CLIENT | INTERNAL_DEMO | SYNTHETIC_DEMO
+  designation   String
+  clientName    String?  @map("client_name") // only when the client has approved disclosure
+  /// Record of the client's approval to disclose (who/when/how). Required before publishing a CLIENT designation.
+  clientApprovalNote String? @map("client_approval_note")
+  problem       String
+  approach      String
+  testing       String?
+  findings      String?
+  /// Only verified values: [{ label, value, unit, source:'SOLVER'|'MEASURED'|'MODEL', jobId? }]
+  metrics       Json     @default("[]")
+  deliverables  String[] @default([])
+  modelId       String?  @map("model_id")
+  model         Model?   @relation(fields: [modelId], references: [id], onDelete: SetNull)
+  /// Simulation job whose real results are showcased (must belong to a PUBLIC model).
+  featuredJobId String?  @map("featured_job_id")
+  coverFileId   String?  @map("cover_file_id")
+  gallery       Json     @default("[]") // [{ fileId, caption }]
+  published     Boolean  @default(false)
+  publishedAt   DateTime? @map("published_at")
+  sortOrder     Int      @default(0) @map("sort_order")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("portfolio_projects")
+}
+
+// ─────────────────────────────────────────────────────────────
+// Operations
+// ─────────────────────────────────────────────────────────────
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?  @map("actor_id")
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+  action     String   // e.g. enquiry.status_changed, file.downloaded, project.created
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id")
+  metadata   Json?
+  ip         String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+  @@map("audit_logs")
+}
+
+model EmailOutbox {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  text      String
+  /// SENT | SKIPPED_NOT_CONFIGURED | FAILED
+  status    String
+  error     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("email_outbox")
+}
+
+model RateLimit {
+  key         String   @id
+  count       Int
+  windowStart DateTime @map("window_start")
+
+  @@map("rate_limits")
+}
+
+model WorkerHeartbeat {
+  workerId     String   @id @map("worker_id")
+  host         String
+  /// { mesher, solvers:[...], formats:[...] }
+  capabilities Json
+  currentJobId String?  @map("current_job_id")
+  lastSeenAt   DateTime @map("last_seen_at")
+  startedAt    DateTime @map("started_at")
+
+  @@map("worker_heartbeats")
+}

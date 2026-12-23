@@ -1,0 +1,194 @@
+/*
+ * Workspace + Studio motion layer (design system v3, workspace budget: 150–300 ms state transitions).
+ * Imported by app/app/layout.tsx and app/studio/layout.tsx. Everything here is CSS-only, so it costs no
+ * JS on the main thread, and globals.css' prefers-reduced-motion rule collapses every duration to ~0.
+ * Scoped under `.ws` (set on the workspace/studio roots) so the public site is unaffected.
+ */
+
+.ws {
+  /* lets <details> animate block-size between 0 and auto (progressive enhancement; Chromium/Safari). */
+  interpolate-size: allow-keywords;
+}
+
+/* The workspace sets small text on the grey field as well as on white, so secondary text is one step darker. */
+.ws-app { --s-mute: #4d5b67; --na: #4d5b67; }
+
+/* ── Route change: a 160 ms fade (template.tsx re-mounts per navigation) ── */
+@keyframes ws-page-in { from { opacity: 0; } to { opacity: 1; } }
+.ws-page-in { animation: ws-page-in 160ms var(--ease-out) both; }
+
+/* ── Generic entrances ── */
+@keyframes ws-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ws-pop-in { from { opacity: 0; transform: translateY(4px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ws-fade-in { animation: ws-fade-in 200ms var(--ease-out) both; }
+.ws-pop-in { animation: ws-pop-in 180ms var(--ease-out) both; }
+
+/* List item entrance — rows rise in with a tiny stagger (max ~8 steps so long lists are not slowed). */
+@keyframes ws-row-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+.ws-stagger > * { animation: ws-row-in 220ms var(--ease-out) both; }
+.ws-stagger > *:nth-child(2) { animation-delay: 20ms; }
+.ws-stagger > *:nth-child(3) { animation-delay: 40ms; }
+.ws-stagger > *:nth-child(4) { animation-delay: 60ms; }
+.ws-stagger > *:nth-child(5) { animation-delay: 80ms; }
+.ws-stagger > *:nth-child(6) { animation-delay: 100ms; }
+.ws-stagger > *:nth-child(7) { animation-delay: 120ms; }
+.ws-stagger > *:nth-child(n + 8) { animation-delay: 140ms; }
+
+/* ── Progress: grows in from the left once, then holds still ── */
+@keyframes ws-grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.ws-grow-x { transform-origin: left center; animation: ws-grow-x 700ms var(--ease-out) both; }
+/* A single soft sheen across a progress fill after it lands (signal accent, not a loop). */
+@keyframes ws-sheen { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.ws-sheen { position: relative; overflow: hidden; }
+.ws-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, white 55%, transparent), transparent);
+  animation: ws-sheen 1100ms var(--ease-in-out) 650ms 1 both;
+}
+
+/* ── Skeleton shimmer (skeleton → content) ── */
+@keyframes ws-shimmer { from { background-position: 120% 0; } to { background-position: -20% 0; } }
+.ws-skeleton {
+  background: linear-gradient(90deg, var(--s-raised) 0%, color-mix(in oklab, var(--s-line) 80%, var(--s-raised)) 45%, var(--s-raised) 90%);
+  background-size: 220% 100%;
+  animation: ws-shimmer 1.4s linear infinite;
+}
+
+/* ── Toasts / popovers / dialogs (enter via keyframes, exit via data-state transitions) ── */
+@keyframes ws-toast-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+.ws-toast { animation: ws-toast-in 220ms var(--ease-out) both; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
+.ws-toast[data-leaving="true"] { opacity: 0; transform: translateX(12px); }
+/* Countdown hairline on a toast; pauses while the toast is hovered or focused. */
+@keyframes ws-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.ws-toast-timer { transform-origin: left center; animation-name: ws-countdown; animation-timing-function: linear; animation-fill-mode: both; }
+.ws-toast:hover .ws-toast-timer, .ws-toast:focus-within .ws-toast-timer { animation-play-state: paused; }
+
+.ws-overlay { transition: opacity 200ms var(--ease-out); }
+.ws-overlay[data-state="closed"] { opacity: 0; }
+.ws-dialog { transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out); }
+.ws-dialog[data-state="closed"] { opacity: 0; transform: translateY(6px) scale(0.97); }
+.ws-drawer-left, .ws-drawer-right { transition: transform 240ms var(--ease-out); }
+.ws-drawer-left[data-state="closed"] { transform: translateX(-100%); }
+.ws-drawer-right[data-state="closed"] { transform: translateX(100%); }
+.ws-popover { transform-origin: var(--ws-origin, bottom left); transition: opacity 160ms var(--ease-out), transform 180ms var(--ease-out); }
+.ws-popover[data-state="closed"] { opacity: 0; transform: translateY(4px) scale(0.97); pointer-events: none; }
+
+/* ── Tooltips (CSS only; shown on hover and keyboard focus, after a short intent delay) ── */
+.ws-tip {
+  position: absolute;
+  z-index: 40;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translate(var(--ws-tip-x, -50%), 2px);
+  transition: opacity 120ms var(--ease-out), transform 140ms var(--ease-out);
+  transition-delay: 0ms;
+}
+.ws-tip-host:hover > .ws-tip, .ws-tip-host:focus-visible > .ws-tip {
+  opacity: 1;
+  transform: translate(var(--ws-tip-x, -50%), 0);
+  transition-delay: 350ms;
+}
+.ws-tip-host:focus-visible > .ws-tip { transition-delay: 0ms; }
+@media (hover: none) { .ws-tip { display: none; } }
+
+/* ── Inline disclosures (<details>): smooth height + rotating chevron. Behaviour is native. ── */
+.ws details::details-content {
+  block-size: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px; /* keep focus rings of the first/last control visible */
+  transition: block-size 220ms var(--ease-out), content-visibility 220ms allow-discrete;
+}
+.ws details[open]::details-content { block-size: auto; }
+.ws summary:not([class*="list-none"]):not(.truncate) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  list-style: none;
+  border-radius: 2px;
+  transition: color 150ms var(--ease-out);
+}
+.ws summary::-webkit-details-marker { display: none; }
+.ws summary:not([class*="list-none"]):not(.truncate)::before {
+  content: "";
+  flex: none;
+  width: 0.36rem;
+  height: 0.36rem;
+  margin-inline: 0.1rem 0.05rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.75;
+  transform: translateY(-1px) rotate(-45deg);
+  transition: transform 200ms var(--ease-out);
+}
+.ws details[open] > summary:not([class*="list-none"]):not(.truncate)::before { transform: translateY(-2px) rotate(45deg); }
+.ws summary:hover { color: var(--s-text); }
+
+/* ── Data tables ──
+ * One table style. Header under a full-strength rule, hairline rows, and the row rule darkens on hover.
+ * `.ws-stack` recomposes each row as a small record below 768px; `data-label` supplies the column name there.
+ */
+.ws-table tbody td { transition: border-color 150ms var(--ease-out); }
+.ws-table tbody tr:hover > td { border-color: var(--s-cyan); }
+@media (max-width: 767px) {
+  .ws-table.ws-stack, .ws-table.ws-stack > tbody { display: block; width: 100%; }
+  .ws-table.ws-stack > thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ws-table.ws-stack > tbody > tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--s-line);
+  }
+  .ws-table.ws-stack > tbody > tr:first-child { border-top: 1px solid var(--s-text); }
+  .ws-table.ws-stack > tbody > tr > td { display: block; min-width: 0; max-width: none; padding: 0; border: 0; text-align: left; }
+  .ws-table.ws-stack > tbody > tr > td:first-child, .ws-table.ws-stack > tbody > tr > td[data-full] { grid-column: 1 / -1; }
+  .ws-table.ws-stack > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.125rem;
+    font: 400 12px/1.4 var(--font-sans-face), sans-serif;
+    color: var(--s-mute);
+  }
+  .ws-table.ws-stack > tbody > tr > td:empty, .ws-table.ws-stack > tbody > tr > td[data-blank] { display: none; }
+}
+
+/* Wide comparison tables scroll sideways with the first column pinned. */
+.ws-pin th:first-child, .ws-pin td:first-child { position: sticky; left: 0; z-index: 1; background: var(--s-panel); }
+
+/* Form rows and disclosures inside the workspace use one checkbox size. */
+.ws input[type="checkbox"], .ws input[type="radio"] { width: 1rem; height: 1rem; flex: none; accent-color: var(--s-cyan); }
+@media (max-width: 767px) { .ws input[type="checkbox"], .ws input[type="radio"] { width: 1.25rem; height: 1.25rem; } }
+
+.ws * { scrollbar-width: thin; scrollbar-color: var(--s-metal) transparent; }
+
+/* Black plates inside the light workspace: native controls follow the plate. */
+.ws .theme-dark { color: var(--s-text); color-scheme: dark; }
+
+/* ── Glass in the workspace ──
+ * Text sits on these panels over arbitrary page content, so the fill is raised until secondary text holds 4.5:1
+ * over both a white plate and a dark one. Secondary text also moves one step towards the main colour.
+ */
+.ws-glass { --glass-fill: rgb(247 250 252 / 0.9); --s-mute: #3f4d59; --s-raised: rgb(29 91 130 / 0.1); --s-line: rgb(11 18 24 / 0.16); color: var(--s-text); }
+.theme-dark .ws-glass, .ws-glass.theme-dark { --glass-fill: rgb(11 21 31 / 0.84); --s-mute: #c0ced9; --s-raised: rgb(255 255 255 / 0.12); --s-line: rgb(255 255 255 / 0.18); }
+
+/* ── Backdrop: drifts and settles as the page scrolls. CSS only; still where unsupported or motion is reduced. ── */
+@keyframes ws-drift { from { transform: scale(1.02); } to { transform: translateY(14%) scale(1.1); } }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ws-drift { animation: ws-drift linear both; animation-timeline: scroll(root); animation-range: 0 34rem; }
+  }
+}
+
+/* The backdrop belongs to the header but bleeds under the rail (or the mobile bar), to the window edge, and 4rem
+ * beneath the first plate. */
+.ws-app { --rail: 0px; --bar: 4.5rem; }
+@media (min-width: 1024px) {
+  .ws-app { --rail: 5.25rem; --bar: 0px; }
+  .ws-app:has([data-rail="open"]) { --rail: 15.5rem; }
+}
+.ws-backdrop { position: absolute; top: calc(-1 * var(--bar)); bottom: -4rem; left: calc(-1 * var(--rail)); right: 0; transition: left 200ms var(--ease-out); }
+@media (min-width: 1024px) { .ws-backdrop { right: -0.75rem; } }

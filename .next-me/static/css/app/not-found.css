@@ -1,0 +1,54 @@
+/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[10].use[3]!./src/components/site/chrome.css ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************/
+/*
+ * Public site chrome: layout offsets and glass tuning. The contract is documented at the top of header.tsx.
+ */
+:root {
+  --cta: #8a1626;                                            /* oxblood, the same on light and dark */
+  --rail-gap: 12px;                                          /* margin around the chrome and around large frames */
+  --rail-w: 0px;                                             /* width of the home capsule (desktop) */
+  --rail: 0px;                                               /* inline-start margin kept for the capsule, already applied to #main */
+  --nav-h: 60px;                                             /* height of the navigation: top right on desktop, bottom below 1024px */
+  --bar: calc(var(--nav-h) + var(--rail-gap) * 2 + env(safe-area-inset-bottom, 0px)); /* bottom space the navigation takes */
+  --header-h: 0px;                                           /* top space the navigation takes */
+}
+@media (min-width: 1024px) {
+  :root {
+    --rail-gap: clamp(14px, 1.2vw, 22px);
+    --rail-w: clamp(52px, 3.9vw, 68px);
+    --rail: calc(var(--rail-w) + var(--rail-gap) * 2);
+    --nav-h: clamp(52px, 3.9vw, 68px);
+    --bar: 0px;
+    --header-h: calc(var(--nav-h) + var(--rail-gap) * 2);
+  }
+}
+
+[data-site-rail] ~ #main { padding-left: var(--rail); }
+/* Full-bleed plates: run under the capsule to the viewport edge while their content stays clear of it. */
+.bleed { margin-left: calc(var(--rail) * -1); padding-left: var(--rail); }
+
+html.menu-open { overflow: hidden; }
+
+/*
+ * Glass for navigation. Fills are higher than the caption default: the text is small, and any frame of the film can
+ * pass behind it, from an unlit hangar to open sky.
+ */
+.chrome-glass {
+  --r-glass: 999px;
+  --glass-fill: rgb(255 255 255 / 0.62);
+  --glass-line: rgb(255 255 255 / 0.8);
+  --glass-text: #0b1218;
+  transition: color 300ms;
+}
+.chrome-glass[data-dark] {
+  --glass-fill: rgb(12 21 30 / 0.66);
+  --glass-line: rgb(255 255 255 / 0.18);
+  --glass-text: #f2f6f9;
+}
+/* The open menu is dark whatever the page below it is. */
+html.menu-open .chrome-glass { --glass-fill: rgb(40 56 70 / 0.6); --glass-line: rgb(255 255 255 / 0.22); --glass-text: #f2f6f9; }
+
+/* Small hexagon marker: the landing page's matrix motif, used sparingly on ruled points across the site. */
+.hex-mark { display: block; width: 10px; height: 11.5px; background: var(--cta); clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+

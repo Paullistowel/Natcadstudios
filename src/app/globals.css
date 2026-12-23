@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+/*
+ * Natcadstudios design system v4 — "Hangar glass".
+ *
+ * Colour   Taken from the owner's aircraft and film: cool white, blue-black, steel blue, and oxblood for the primary
+ *          action. Film, stills and marketing renders are shown in full colour.
+ * Material Liquid glass (`.glass`, components/brand/glass.tsx) floats over film, 3D and tinted backdrops only.
+ * Type     Inter Tight + Geist Mono (measurements, part numbers).
+ * Themes   `.theme-studio` = workspace · `.theme-dark` = dark tokens · `.theme-night` = dark public section
+ */
+:root {
+  --paper: #eef1f4;        /* page field */
+  --plate: #ffffff;        /* white plate */
+  --pearl: #e0e6eb;        /* secondary plate */
+  --line: #c9d2da;         /* hairlines */
+  --mist: #586673;         /* secondary text (4.6:1 on paper) */
+  --ink-2: #2b3640;        /* body text */
+  --ink: #0b1218;          /* black */
+  --graphite: #16202a;
+  --steel: #7f93a3;        /* industrial grey */
+
+  --accent: #8a1626;       /* alias: emphasis = black on light */
+  --accent-ink: #74101f;
+  --accent-soft: #f3dfe2;
+  --cyan: #1d5b82;
+  --cyan-soft: #d8e7f1;
+  --ember: #8a1626;
+  --lime: #9fd0f0;
+
+  --night: #0a1118;
+  --night-2: #121c26;
+  --night-line: #26343f;
+  --night-text: #eef3f7;
+  --night-mute: #9db0bf;
+
+  /* status: information, not decoration — muted to sit inside a monochrome page */
+  --ok: #1f7350;
+  --warn: #8a6100;
+  --bad: #b93a10;
+  --na: #586673;
+
+  /* plate geometry */
+  --r-frame: clamp(18px, 2.2vw, 34px);   /* large media frames and plates */
+  --r-control: 999px;                    /* pills: buttons, tags */
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-liquid: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 720ms;
+  --glass-fill: rgb(255 255 255 / 0.52);
+  --glass-line: rgb(255 255 255 / 0.75);
+  --glass-text: #0b1218;
+}
+
+/* Workspace surfaces. Light by default; `.theme-dark` flips the same tokens. */
+:root, .theme-studio {
+  --s-bg: #e9eef2;
+  --s-panel: #ffffff;
+  --s-raised: #e3e9ee;
+  --s-line: #cdd6dd;
+  --s-text: #0b1218;
+  --s-mute: #566471;
+  --s-cyan: #1d5b82;       /* active / selected */
+  --s-indigo: #8a1626;
+  --s-metal: #7f93a3;
+}
+.theme-studio.theme-dark, .theme-dark .theme-studio, .theme-dark {
+  --s-bg: #0a1118;
+  --s-panel: #111b25;
+  --s-raised: #1a2733;
+  --s-line: #283743;
+  --s-text: #e9f0f5;
+  --s-mute: #98abba;
+  --s-cyan: #86c5ec;
+  --s-indigo: #f07585;
+  --s-metal: #a9bac7;
+  --ok: #64c49a;
+  --warn: #dcae4b;
+  --bad: #f58a62;
+  --na: #98abba;
+  --accent: #f07585;
+  --glass-fill: rgb(14 24 34 / 0.46);
+  --glass-line: rgb(255 255 255 / 0.2);
+  --glass-text: #f2f6f9;
+}
+.theme-night { --ok: #64c49a; --warn: #dcae4b; --bad: #f58a62; --na: #98abba; --accent: #f07585; --plate: var(--night); --glass-fill: rgb(14 24 34 / 0.46); --glass-line: rgb(255 255 255 / 0.2); --glass-text: #f2f6f9; }
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-pearl: var(--pearl);
+  --color-plate: var(--plate);
+  --color-graphite: var(--graphite);
+  --color-steel: var(--steel);
+  --color-line: var(--line);
+  --color-mist: var(--mist);
+  --color-ink-2: var(--ink-2);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-cyan: var(--cyan);
+  --color-cyan-soft: var(--cyan-soft);
+  --color-ember: var(--ember);
+  --color-lime: var(--lime);
+  --color-night: var(--night);
+  --color-night-2: var(--night-2);
+  --color-night-line: var(--night-line);
+  --color-night-text: var(--night-text);
+  --color-night-mute: var(--night-mute);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-na: var(--na);
+  --color-studio-bg: var(--s-bg);
+  --color-studio-panel: var(--s-panel);
+  --color-studio-raised: var(--s-raised);
+  --color-studio-line: var(--s-line);
+  --color-studio-text: var(--s-text);
+  --color-studio-mute: var(--s-mute);
+  --color-studio-cyan: var(--s-cyan);
+  --color-studio-indigo: var(--s-indigo);
+  --color-studio-metal: var(--s-metal);
+
+  --font-sans: var(--font-sans-face);
+  --font-display: var(--font-sans-face);
+  --font-mono: var(--font-mono-face);
+
+  /* Fluid type scale (display sizes clamp between mobile and wide desktop) */
+  --text-display-2xl: clamp(3rem, 8.2vw, 9.5rem);
+  --text-display-2xl--line-height: 0.9;
+  --text-display-2xl--letter-spacing: -0.045em;
+  --text-display-xl: clamp(2.5rem, 5.6vw, 6rem);
+  --text-display-xl--line-height: 0.95;
+  --text-display-xl--letter-spacing: -0.04em;
+  --text-display-lg: clamp(2rem, 3.8vw, 4rem);
+  --text-display-lg--line-height: 1;
+  --text-display-lg--letter-spacing: -0.035em;
+  --text-display-md: clamp(1.6rem, 2.4vw, 2.5rem);
+  --text-display-md--line-height: 1.08;
+  --text-display-md--letter-spacing: -0.025em;
+  --text-lede: clamp(1.05rem, 1.25vw, 1.3rem);
+  --text-lede--line-height: 1.55;
+
+  --ease-out: var(--ease-out);
+  --ease-liquid: var(--ease-liquid);
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "cv11", "ss03";
+  background: var(--paper);
+  color: var(--ink-2);
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01";
+}
+
+/* Engineering numbers line up in tables and readouts. */
+.font-mono, .tabular, td, .eyebrow { font-variant-numeric: tabular-nums slashed-zero; }
+
+::selection { background: var(--accent); color: white; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.theme-studio :focus-visible, .theme-night :focus-visible { outline-color: var(--s-cyan); }
+
+/* Technical labels — mono uppercase, used across site & workspace */
+.eyebrow {
+  font-family: var(--font-mono-face), ui-monospace, monospace;
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+/* Retired gradient utility: emphasis is now tonal. Kept so older markup stays legible. */
+.text-signal { color: var(--mist); }
+.theme-night .text-signal, .theme-dark .text-signal { color: var(--night-mute); }
+
+/* Text that inverts where it crosses a black / white plate boundary (parent needs `isolation:isolate`). */
+.text-invert { color: #fff; mix-blend-mode: difference; }
+
+/* Retired: marketing media is now shown in colour. The class stays as a no-op while markup migrates. */
+.mono-media { filter: none; }
+
+/*
+ * Liquid glass. Use only over film, 3D or a tinted backdrop: on a flat colour it is just a grey box.
+ * `data-refract` (set by <GlassDefs/> in Chromium) adds edge refraction; elsewhere it is blur + rim light.
+ */
+.glass {
+  position: relative;
+  isolation: isolate;
+  color: var(--glass-text);
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.16), transparent 42%), var(--glass-fill);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+  border-radius: var(--r-glass, 26px);
+  box-shadow: inset 0 0 0 1px var(--glass-line), inset 0 1.5px 0 rgb(255 255 255 / 0.5), inset 0 -10px 24px -14px rgb(255 255 255 / 0.28), 0 18px 50px -22px rgb(6 14 22 / 0.5);
+}
+html[data-refract] .glass { backdrop-filter: url(#liquid-glass) blur(7px) saturate(1.8); }
+.glass-clear { --glass-fill: rgb(255 255 255 / 0.1); }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+  .glass, html[data-refract] .glass { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--plate); }
+}
+
+/* Subtle engineering grid backdrop */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--line) 70%, transparent) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.theme-studio .bg-grid, .bg-grid-dark, .theme-night .bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--s-line) 60%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--s-line) 60%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Film grain for cinematic dark sections (very subtle, static SVG noise). */
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.theme-studio {
+  background: var(--s-bg);
+  color: var(--s-text);
+  color-scheme: light;
+}
+.theme-studio.theme-dark { color-scheme: dark; }
+
+/* Cinematic dark section on the public site */
+.theme-night {
+  background: var(--night);
+  color: var(--night-text);
+  color-scheme: dark;
+}
+
+/* Custom cursor hides the native one only where it is active (fine pointers, motion allowed). */
+html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select, html.has-cursor [contenteditable] { cursor: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

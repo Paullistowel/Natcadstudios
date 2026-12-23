@@ -1,0 +1,1419 @@
+{
+ "main-rotor": {
+  "parts": 126,
+  "triangles": 1172058,
+  "sizeMm": [
+   14250.0,
+   1450.0,
+   14250.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    572
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "tail-rotor": {
+  "parts": 315,
+  "triangles": 1096064,
+  "sizeMm": [
+   883.5,
+   2000.0,
+   1873.3
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1980
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "main-rotor-hub": {
+  "parts": 1,
+  "triangles": 2472,
+  "sizeMm": [
+   670.0,
+   150.0,
+   670.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    795
+   ]
+  }
+ },
+ "main-rotor-mast": {
+  "parts": 1,
+  "triangles": 2888,
+  "sizeMm": [
+   184.0,
+   1450.0,
+   184.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    606
+   ]
+  }
+ },
+ "main-rotor-blade": {
+  "parts": 1,
+  "triangles": 3302,
+  "sizeMm": [
+   6334.0,
+   96.3,
+   549.8
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    656
+   ]
+  }
+ },
+ "main-rotor-pitch-housing": {
+  "parts": 1,
+  "triangles": 3032,
+  "sizeMm": [
+   651.9,
+   159.3,
+   311.9
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    784
+   ]
+  }
+ },
+ "swashplate-rotating-ring": {
+  "parts": 1,
+  "triangles": 6328,
+  "sizeMm": [
+   730.8,
+   100.0,
+   730.8
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    654
+   ]
+  }
+ },
+ "swashplate-stationary-ring": {
+  "parts": 1,
+  "triangles": 6962,
+  "sizeMm": [
+   659.8,
+   180.0,
+   660.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    854
+   ]
+  }
+ },
+ "tail-rotor-hub": {
+  "parts": 1,
+  "triangles": 12766,
+  "sizeMm": [
+   80.0,
+   464.0,
+   420.3
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1979
+   ]
+  }
+ },
+ "tail-rotor-blade": {
+  "parts": 1,
+  "triangles": 2724,
+  "sizeMm": [
+   28.0,
+   735.0,
+   235.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    2480
+   ]
+  }
+ },
+ "tail-rotor-pitch-spider": {
+  "parts": 1,
+  "triangles": 7594,
+  "sizeMm": [
+   89.0,
+   359.8,
+   373.3
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1704
+   ]
+  }
+ },
+ "main-gearbox": {
+  "parts": 51,
+  "triangles": 114414,
+  "sizeMm": [
+   1400.8,
+   945.0,
+   1450.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1252
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "main-gearbox-input-module": {
+  "parts": 11,
+  "triangles": 19670,
+  "sizeMm": [
+   605.0,
+   572.0,
+   410.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1566
+   ]
+  }
+ },
+ "intermediate-gearbox": {
+  "parts": 27,
+  "triangles": 333490,
+  "sizeMm": [
+   482.9,
+   424.6,
+   248.9
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1591
+   ]
+  }
+ },
+ "tail-gearbox": {
+  "parts": 28,
+  "triangles": 339506,
+  "sizeMm": [
+   628.9,
+   577.0,
+   375.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1483
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "tail-drive-shaft": {
+  "parts": 312,
+  "triangles": 337888,
+  "sizeMm": [
+   200.0,
+   7159.8,
+   170.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1901
+   ]
+  }
+ },
+ "fin-drive-shaft": {
+  "parts": 81,
+  "triangles": 86840,
+  "sizeMm": [
+   912.6,
+   1112.7,
+   150.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1872
+   ]
+  }
+ },
+ "main-gearbox-case": {
+  "parts": 1,
+  "triangles": 13696,
+  "sizeMm": [
+   1375.6,
+   405.0,
+   1360.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    660
+   ]
+  }
+ },
+ "planetary-sun-gear": {
+  "parts": 1,
+  "triangles": 1112,
+  "sizeMm": [
+   191.4,
+   90.0,
+   191.9
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1208
+   ]
+  }
+ },
+ "planet-gear": {
+  "parts": 1,
+  "triangles": 1460,
+  "sizeMm": [
+   335.7,
+   90.0,
+   336.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    915
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "planetary-ring-gear": {
+  "parts": 1,
+  "triangles": 4918,
+  "sizeMm": [
+   899.6,
+   90.0,
+   899.2
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    667
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "planet-carrier": {
+  "parts": 1,
+  "triangles": 4102,
+  "sizeMm": [
+   689.1,
+   100.0,
+   689.1
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    617
+   ]
+  }
+ },
+ "bull-gear-shaft": {
+  "parts": 1,
+  "triangles": 3048,
+  "sizeMm": [
+   870.6,
+   295.0,
+   870.6
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    742
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "input-bevel-gear-shaft": {
+  "parts": 1,
+  "triangles": 2894,
+  "sizeMm": [
+   352.8,
+   180.0,
+   352.9
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    983
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "input-bevel-pinion-shaft": {
+  "parts": 1,
+  "triangles": 3006,
+  "sizeMm": [
+   169.6,
+   258.2,
+   170.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    2595
+   ]
+  }
+ },
+ "tail-take-off-idler-gear-shaft": {
+  "parts": 1,
+  "triangles": 3648,
+  "sizeMm": [
+   255.5,
+   250.6,
+   255.5
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1632
+   ]
+  }
+ },
+ "intermediate-gearbox-housing": {
+  "parts": 1,
+  "triangles": 10376,
+  "sizeMm": [
+   324.2,
+   369.4,
+   248.9
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1644
+   ]
+  }
+ },
+ "tail-gearbox-output-gear": {
+  "parts": 1,
+  "triangles": 8326,
+  "sizeMm": [
+   40.9,
+   313.6,
+   313.6
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1822
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "tail-gearbox-input-pinion": {
+  "parts": 1,
+  "triangles": 4088,
+  "sizeMm": [
+   114.9,
+   281.5,
+   115.4
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    3819
+   ]
+  }
+ },
+ "turbofan-pod": {
+  "parts": 112,
+  "triangles": 392644,
+  "sizeMm": [
+   2650.0,
+   950.0,
+   1037.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    924
+   ]
+  }
+ },
+ "turbofan-engine": {
+  "parts": 95,
+  "triangles": 363448,
+  "sizeMm": [
+   1730.0,
+   783.7,
+   800.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1019
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "turbofan-fan-module": {
+  "parts": 28,
+  "triangles": 81368,
+  "sizeMm": [
+   560.0,
+   783.7,
+   800.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1669
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "pod-mount-system": {
+  "parts": 10,
+  "triangles": 6552,
+  "sizeMm": [
+   950.0,
+   160.0,
+   287.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    679
+   ]
+  }
+ },
+ "engine-intake-exhaust-systems": {
+  "parts": 154,
+  "triangles": 182630,
+  "sizeMm": [
+   3520.3,
+   908.0,
+   2028.4
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    693
+   ]
+  }
+ },
+ "turbofan-fan-disk": {
+  "parts": 1,
+  "triangles": 6308,
+  "sizeMm": [
+   110.0,
+   231.6,
+   232.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1604
+   ]
+  }
+ },
+ "turbofan-fan-blade": {
+  "parts": 1,
+  "triangles": 1054,
+  "sizeMm": [
+   110.0,
+   249.5,
+   93.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    3838
+   ]
+  }
+ },
+ "hp-compressor-rotor": {
+  "parts": 1,
+  "triangles": 6522,
+  "sizeMm": [
+   257.0,
+   340.0,
+   340.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1494
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "hp-turbine-disk": {
+  "parts": 1,
+  "triangles": 7622,
+  "sizeMm": [
+   67.8,
+   320.8,
+   321.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1815
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "lp-turbine-wheel": {
+  "parts": 1,
+  "triangles": 17326,
+  "sizeMm": [
+   63.0,
+   442.7,
+   442.8
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1839
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "hp-turbine-nozzle-guide-vane-ring": {
+  "parts": 1,
+  "triangles": 14596,
+  "sizeMm": [
+   35.0,
+   515.8,
+   516.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1872
+   ],
+   "macro": [
+    1600,
+    1000
+   ]
+  }
+ },
+ "combustor-liner": {
+  "parts": 1,
+  "triangles": 16560,
+  "sizeMm": [
+   200.0,
+   468.0,
+   453.2
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1830
+   ]
+  }
+ },
+ "nacelle-inlet-cowl": {
+  "parts": 1,
+  "triangles": 13076,
+  "sizeMm": [
+   540.0,
+   949.9,
+   950.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1611
+   ]
+  }
+ },
+ "engine-intake-duct": {
+  "parts": 1,
+  "triangles": 10034,
+  "sizeMm": [
+   1300.0,
+   480.5,
+   657.2
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    751
+   ]
+  }
+ },
+ "engine-exhaust-duct": {
+  "parts": 1,
+  "triangles": 4810,
+  "sizeMm": [
+   620.2,
+   661.9,
+   480.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1327
+   ]
+  }
+ },
+ "fuselage-shell": {
+  "parts": 1,
+  "triangles": 9574,
+  "sizeMm": [
+   16100.0,
+   2640.3,
+   2114.5
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    570
+   ]
+  }
+ },
+ "canopy": {
+  "parts": 8,
+  "triangles": 18830,
+  "sizeMm": [
+   4470.4,
+   1816.5,
+   2124.3
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1131
+   ]
+  }
+ },
+ "canopy-frame": {
+  "parts": 1,
+  "triangles": 6940,
+  "sizeMm": [
+   4470.4,
+   1811.6,
+   2114.2
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1130
+   ]
+  }
+ },
+ "empennage-fan-in-fin-tail": {
+  "parts": 9,
+  "triangles": 31022,
+  "sizeMm": [
+   5000.9,
+   4600.0,
+   2838.7
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1674
+   ]
+  }
+ },
+ "fan-in-fin-shroud-ring": {
+  "parts": 1,
+  "triangles": 11586,
+  "sizeMm": [
+   2392.0,
+   2392.0,
+   950.1
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1662
+   ]
+  }
+ },
+ "fan-exit-stator-hub": {
+  "parts": 1,
+  "triangles": 9246,
+  "sizeMm": [
+   1938.0,
+   1876.3,
+   215.1
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1841
+   ]
+  }
+ },
+ "stub-wings": {
+  "parts": 56,
+  "triangles": 20192,
+  "sizeMm": [
+   1751.3,
+   252.2,
+   3069.7
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    660
+   ]
+  }
+ },
+ "eo-ir-sensor-turret": {
+  "parts": 4,
+  "triangles": 12966,
+  "sizeMm": [
+   339.6,
+   466.5,
+   379.5
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1987
+   ]
+  }
+ },
+ "skid-landing-gear": {
+  "parts": 16,
+  "triangles": 22608,
+  "sizeMm": [
+   6344.4,
+   700.0,
+   2616.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    544
+   ]
+  }
+ },
+ "phototherapy-unit-assembly": {
+  "parts": 26,
+  "triangles": 63238,
+  "sizeMm": [
+   541.8,
+   1281.4,
+   877.1
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    2495
+   ]
+  }
+ },
+ "phototherapy-lamp-head": {
+  "parts": 4,
+  "triangles": 23124,
+  "sizeMm": [
+   377.6,
+   452.5,
+   488.0
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    2007
+   ]
+  }
+ },
+ "scissor-linkage-assembly": {
+  "parts": 14,
+  "triangles": 109274,
+  "sizeMm": [
+   811.8,
+   134.4,
+   939.7
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    701
+   ]
+  }
+ },
+ "harp-assembly": {
+  "parts": 5,
+  "triangles": 33688,
+  "sizeMm": [
+   146.2,
+   297.2,
+   83.2
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    3563
+   ]
+  }
+ },
+ "sod-rod-assembly": {
+  "parts": 267,
+  "triangles": 231486,
+  "sizeMm": [
+   38.9,
+   36.4,
+   967.5
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    836
+   ]
+  }
+ },
+ "panel-push-button": {
+  "parts": 3,
+  "triangles": 44522,
+  "sizeMm": [
+   15.2,
+   15.8,
+   14.6
+  ],
+  "renders": {
+   "light": [
+    1600,
+    1200
+   ],
+   "dark": [
+    1600,
+    1200
+   ],
+   "cut": [
+    1600,
+    1328
+   ]
+  }
+ }
+}
