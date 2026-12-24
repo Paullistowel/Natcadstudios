@@ -112,14 +112,10 @@ export const SHOT = {
 export const PROJECT_SHOT: Record<string, FilmClip> = {
   "prosthetic-leg": SHOT.prosthesis, bicycle: SHOT.bicycle, "handheld-device": SHOT.device, syringe: SHOT.syringe,
 };
-/** Real screens of our own platform, captured from the running software. */
+/** Real screens of the Natcad Studio viewer. */
 export const SCREENS = {
-  studio: { src: "/media/ui/ui-studio.webp", alt: "Natcad Studio: a gearbox model open in the browser beside its part list" },
   results: { src: "/media/ui/ui-results.webp", alt: "Natcad Studio: a stress result with its colour scale and controls" },
-  library: { src: "/media/ui/ui-library.webp", alt: "Workspace: the model library with search and filters" },
-  jobs: { src: "/media/ui/ui-jobs.webp", alt: "Workspace: the simulation job log" },
-  mobile: { src: "/media/ui/ui-mobile-home.webp", alt: "Client dashboard on a phone" },
 } as const;
 
 /** Projects presented on the landing page. The Work and Industries pages keep their existing selection. */
-export const LANDING_ONLY = [...Object.keys(PROJECT_SHOT), "natcad-platform"];
+export const LANDING_ONLY = [...Object.keys(PROJECT_SHOT)];

@@ -28,7 +28,7 @@ const GROUPS: { key: string; title: string; ground: string; node: React.ReactNod
 
 /** Five service groups, one viewport and one machine each. Every row states how the service is delivered. */
 export default async function ServicesPage() {
-  const services = await safe(() => db.service.findMany({ where: { published: true, group: { notIn: ["SOFTWARE", "DIGITAL"] } }, orderBy: { sortOrder: "asc" }, select: { slug: true, title: true, group: true, availability: true } }), []);
+  const services = await safe(() => db.service.findMany({ where: { published: true }, orderBy: { sortOrder: "asc" }, select: { slug: true, title: true, group: true, availability: true } }), []);
   const groups = GROUPS.map((g) => ({ ...g, items: services.filter((s) => s.group === g.key) })).filter((g) => g.items.length);
 
   return (
@@ -73,7 +73,7 @@ export default async function ServicesPage() {
         title="How services are delivered"
         lead="Some work runs on our own platform and some is done by engineers in external tools. We label each service so you know which you are buying."
         points={[
-          { title: "On the platform", text: "Carried out by Natcadstudios software, with inputs, settings and results recorded." },
+          { title: "On the platform", text: "Run on our own solver, with inputs, settings and results recorded." },
           { title: "Engineer-delivered", text: "Carried out by our engineers in professional CAD and analysis tools, then documented." },
           { title: "Planned", text: "Not available yet. We list it so you can see where the platform is going." },
           { title: "Files we accept", text: "STEP, IGES, BREP, STL, OBJ and glTF models, plus PDF, DXF, images and documents." },

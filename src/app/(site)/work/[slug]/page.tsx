@@ -1,11 +1,9 @@
-import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { db } from "@/lib/db";
 import { DESIGNATION, OWNERSHIP, PROJECT_TYPES, industryName } from "@/lib/taxonomy";
 import { MODELS } from "@/content/models";
-import { PROJECT_SHOT, SCREENS } from "@/content/film";
+import { PROJECT_SHOT } from "@/content/film";
 import { FilmLoop } from "@/components/brand/film-loop";
 import { FilmScroll } from "@/components/brand/film-scroll";
 import { Glass } from "@/components/brand/glass";
@@ -107,8 +105,7 @@ export default async function WorkProjectPage({ params }: { params: Promise<{ sl
   const src = m?.draco ?? (model?.viewerFileId ? `/api/files/${model.viewerFileId}` : null);
   const place = { at: [0.2, 0] as [number, number], atNarrow: [0, 0.12] as [number, number], size: m && Math.min(m.sizeMm[0], m.sizeMm[1]) < 80 && Math.max(...m.sizeMm) > 600 ? 1.7 : m && m.sizeMm[1] > m.sizeMm[0] * 1.2 ? 0.94 : 1.06 };
   const shot = PROJECT_SHOT[slug];
-  const screens = slug === "natcad-platform";
-  const night = m?.group === "component" || Boolean(shot) || screens;
+  const night = m?.group === "component" || Boolean(shot);
 
   return (
     <>
@@ -116,14 +113,13 @@ export default async function WorkProjectPage({ params }: { params: Promise<{ sl
         dark={night}
         ground={night ? "bg-[#123247]" : m?.group === "medical" ? "bg-[#8fb0c3]" : m ? "bg-[#a9bfcc]" : "bg-[#cfdbe3]"}
         className={night ? "[--glass-fill:rgb(10_18_26/0.62)]" : "[--glass-fill:rgb(255_255_255/0.74)]"}
-        backdrop={result?.fieldFileId ? <FieldTurntable fileId={result.fieldFileId} from={-40} to={150} tilt={24} at={[0.22, -0.05]} atNarrow={[0, 0.1]} size={0.72} /> : shot ? <div className="absolute inset-0" style={{ transform: "scale(calc(1 + var(--p) * 0.1))" }}><FilmLoop clip={shot} colour priority sizes="100vw" controls={false} /><div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(15_18_22/0.55),transparent_45%)]" /></div> : screens ? <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_75%_45%,#1b2630,#0a1015_75%)]"><div className="absolute bottom-[30svh] right-[-10%] w-[118%] [perspective:1800px] lg:bottom-auto lg:right-[-4%] lg:top-[16%] lg:w-[64%]"><div className="relative aspect-[16/10] overflow-hidden rounded-[10px] shadow-[0_60px_120px_-40px_rgb(0_0_0/0.8)] ring-1 ring-white/10 [transform:rotateY(-14deg)_rotateX(4deg)]" style={{ transform: "rotateY(calc(-14deg + var(--p) * 10deg)) rotateX(4deg)" }}><Image src={SCREENS.studio.src} alt={SCREENS.studio.alt} fill priority sizes="(min-width: 1024px) 64vw, 100vw" className="object-cover object-top" /></div></div></div> : src ? <Turntable src={src} dark={night} from={-35} to={250} tilt={14} {...place} /> : null}
+        backdrop={result?.fieldFileId ? <FieldTurntable fileId={result.fieldFileId} from={-40} to={150} tilt={24} at={[0.22, -0.05]} atNarrow={[0, 0.1]} size={0.72} /> : shot ? <div className="absolute inset-0" style={{ transform: "scale(calc(1 + var(--p) * 0.1))" }}><FilmLoop clip={shot} colour priority sizes="100vw" controls={false} /><div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(15_18_22/0.55),transparent_45%)]" /></div> : src ? <Turntable src={src} dark={night} from={-35} to={250} tilt={14} {...place} /> : null}
       >
         <Hero>
           <div className={night ? "text-white" : "text-ink"}><BackLink href="/work" className="mb-4">Work</BackLink><h1 className={cn("max-w-[11ch] font-medium leading-[0.86] tracking-[-0.062em]", p.title.length > 24 ? "text-[clamp(2.6rem,5.8vw,6.6rem)]" : "text-[clamp(3.2rem,8.6vw,10rem)]")}>{p.title}</h1></div>
           <Glass className="w-full max-w-[460px] p-6 lg:p-7">
             <p className="text-[17px] font-medium leading-[1.35] tracking-[-0.015em]">{p.summary}</p>
             {demo && <DemoLabel kind={p.designation} className="mt-4" />}
-            {screens && <div className="mt-5"><Link href="/studio" className="inline-flex h-12 items-center gap-2 rounded-[6px] bg-white px-6 text-[15px] font-medium text-ink">Open the live Studio <ArrowUpRight className="size-4" aria-hidden /></Link></div>}
             {model && <div className="mt-5"><ButtonLink href={`/studio/${model.slug}`} size="lg" variant={night ? "inverse" : "primary"}>Open in Studio <ArrowUpRight className="size-4" aria-hidden /></ButtonLink></div>}
           </Glass>
         </Hero>

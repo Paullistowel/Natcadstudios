@@ -3,9 +3,9 @@ import { FilmScroll } from "@/components/brand/film-scroll";
 import { FilmLoop } from "@/components/brand/film-loop";
 import { Glass } from "@/components/brand/glass";
 import { Beat } from "@/components/site/inner/scene";
-import { FILM, SCREENS, SHOT, still, STILLS, type FilmClip, type StillId } from "@/content/film";
+import { FILM, SHOT, still, STILLS, type FilmClip, type StillId } from "@/content/film";
 
-type Plate = { screen: keyof typeof SCREENS; title: string; text: string } | { still: StillId; title: string; text: string } | { clip: FilmClip; title: string; text: string };
+type Plate = { still: StillId; title: string; text: string } | { clip: FilmClip; title: string; text: string };
 
 /** SOLIDWORKS exports and film clips that belong to one project. Projects without any are shown by their live model alone. */
 const PLATES: Record<string, Plate[]> = {
@@ -18,11 +18,6 @@ const PLATES: Record<string, Plate[]> = {
   "turbofan-propulsion-pod": [{ still: "turbofan-render", title: "Engine", text: "The turbofan with its nacelle removed: fan, casing and exhaust on one axis." }],
   "prosthetic-leg": [{ still: "reel-prosthesis-foot", title: "Foot and ankle", text: "A split carbon sole over a sprung linkage. The linkage absorbs impact as the foot lands." }],
   "handheld-device": [{ clip: SHOT.device, title: "Inside the case", text: "The board, buttons and fixings are modelled with the case, so clearances can be checked at any point." }],
-  "natcad-platform": [
-    { screen: "results", title: "Simulation results", text: "Stress, temperature and vibration results with their colour scale, limits and inputs." },
-    { screen: "library", title: "Model library", text: "Every model with its revisions, ownership and visibility, searchable and filtered." },
-    { screen: "jobs", title: "Job log", text: "Simulations run on separate workers. The log shows progress, time and outcome for each." },
-  ],
   "fan-in-fin-tail": [{ clip: FILM.tailFan, title: "In the fin", text: "The fan runs inside a shroud at the base of the fin." }],
 };
 
@@ -49,7 +44,7 @@ export function ProjectMedia({ slug }: { slug: string }) {
         <section key={m.title} className="bleed bg-pearl">
           <div className="grid items-end gap-x-10 gap-y-7 px-5 py-14 sm:px-8 lg:grid-cols-12 lg:px-10 lg:py-20">
             <div className={`relative overflow-hidden rounded-[var(--r-frame)] bg-white lg:col-span-9 ${"clip" in m ? "aspect-video" : ""} ${i % 2 ? "lg:order-2" : ""}`}>
-              {"screen" in m ? <Image src={SCREENS[m.screen].src} alt={SCREENS[m.screen].alt} width={2000} height={1250} sizes="(min-width: 1024px) 70vw, 100vw" className="h-auto w-full" /> : "clip" in m ? <FilmLoop clip={m.clip} colour sizes="(min-width: 1024px) 70vw, 100vw" /> : <Image src={still(m.still)} alt={STILLS[m.still]} width={1920} height={1440} sizes="(min-width: 1024px) 70vw, 100vw" className="h-auto w-full" />}
+              {"clip" in m ? <FilmLoop clip={m.clip} colour sizes="(min-width: 1024px) 70vw, 100vw" /> : <Image src={still(m.still)} alt={STILLS[m.still]} width={1920} height={1440} sizes="(min-width: 1024px) 70vw, 100vw" className="h-auto w-full" />}
             </div>
             <div className="lg:col-span-3"><Head title={m.title} text={m.text} /></div>
           </div>

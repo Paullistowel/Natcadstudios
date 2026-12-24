@@ -120,10 +120,6 @@
 .proj-card { transition: opacity 450ms var(--ease-out), filter 450ms var(--ease-out); }
 @media (hover: hover) { .proj-row[data-focus]:has(.proj-card:hover) .proj-card:not(:hover) { opacity: 0.4; filter: blur(2px) saturate(0.6); } }
 
-/* Software annotations: a pulsing marker. */
-.soft-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--cta); box-shadow: 0 0 0 0 rgb(138 22 38 / 0.5); }
-@media (prefers-reduced-motion: no-preference) { .soft-dot { animation: soft-pulse 2.4s ease-out infinite; } @keyframes soft-pulse { 0% { box-shadow: 0 0 0 0 rgb(138 22 38 / 0.45); } 100% { box-shadow: 0 0 0 10px rgb(138 22 38 / 0); } } }
-
 /* Process: a step's hexagon takes the accent once the progress line reaches it. */
 .lp-step { transition: background-color 400ms, transform 400ms var(--ease-out); }
 .is-on .lp-step { background: var(--cta); transform: scale(1.08); }

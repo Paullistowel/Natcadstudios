@@ -24,7 +24,7 @@ export const serviceSchema = z.object({
   title: zf.str(200),
   summary: zf.str(1000),
   body: zf.str(20000),
-  group: z.enum(["DESIGN", "ANALYSIS", "VALIDATION", "DOCUMENTATION", "SECTOR", "SOFTWARE", "DIGITAL"]),
+  group: z.enum(["DESIGN", "ANALYSIS", "VALIDATION", "DOCUMENTATION", "SECTOR"]),
   availability: z.enum(["IMPLEMENTED", "MANUAL", "PLANNED"]),
   availabilityNote: zf.optStr(1000),
   deliverables: lines(),

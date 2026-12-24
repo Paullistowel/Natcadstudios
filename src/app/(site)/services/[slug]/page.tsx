@@ -1,9 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { db } from "@/lib/db";
-import { SCREENS, STILLS } from "@/content/film";
+import { STILLS } from "@/content/film";
 import { findModel } from "@/content/models";
 import { Glass } from "@/components/brand/glass";
 import { Still } from "@/components/brand/film-loop";
@@ -30,8 +29,6 @@ const GROUP: Record<string, { label: string; ground: string }> = {
   VALIDATION: { label: "Validation", ground: "bg-[#9fb7c6]" },
   DOCUMENTATION: { label: "Documentation", ground: "bg-[#c9d8e1]" },
   SECTOR: { label: "Sector programmes", ground: "bg-[#a9bfcc]" },
-  SOFTWARE: { label: "Software development", ground: "bg-[#d9d8d4]" },
-  DIGITAL: { label: "Digital and technology", ground: "bg-[#d9d8d4]" },
 };
 
 /** What a client should send, by service group. */
@@ -62,19 +59,6 @@ const INPUTS: Record<string, Point[]> = {
   ],
 };
 INPUTS.SECTOR = INPUTS.DESIGN;
-INPUTS.SOFTWARE = [
-  { title: "The task", text: "What people need to do, and what makes it slow or unreliable today." },
-  { title: "The users", text: "Who will use it, roughly how many, and on which devices." },
-  { title: "Existing systems", text: "Software, files or data it must work with, and who controls access." },
-  { title: "Constraints", text: "Deadlines, budget range, and any security or data rules you follow." },
-];
-INPUTS.DIGITAL = [
-  { title: "The aim", text: "What should be different once the work is finished." },
-  { title: "Current material", text: "Screens, documents, CAD files or process notes you already have." },
-  { title: "The audience", text: "Customers, staff, buyers or reviewers, and what they need to understand." },
-  { title: "Decision makers", text: "Who reviews the work, and when their answers are needed." },
-];
-
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const s = await getService((await params).slug).catch(() => null);
   return s ? { title: s.title, description: s.summary } : { title: "Service not found" };
@@ -98,7 +82,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   const part = figure?.kind === "part" ? findModel(figure.slug) : null;
   const dark = figure?.kind === "still" || !figure;
   const fill = dark ? "[--glass-fill:rgb(10_18_26/0.72)]" : "[--glass-fill:rgb(255_255_255/0.74)]";
-  const caption = field ? `${field.model.name}, ${field.study}` : part ? `Shown: ${part.name}${part.partNumber ? `, ${part.partNumber}` : ""}` : figure?.kind === "screen" ? "Shown: a screen from our own platform" : figure?.kind === "still" ? `Shown: ${STILLS[figure.id].toLowerCase()}` : "Schematic rack elevation";
+  const caption = field ? `${field.model.name}, ${field.study}` : part ? `Shown: ${part.name}${part.partNumber ? `, ${part.partNumber}` : ""}` : figure?.kind === "still" ? `Shown: ${STILLS[figure.id].toLowerCase()}` : "Schematic rack elevation";
   const size = service.title.length > 40 ? "text-[clamp(2.2rem,4.6vw,5.2rem)]" : service.title.length > 22 ? "text-[clamp(2.5rem,6vw,6.8rem)]" : "text-[clamp(3rem,8.6vw,9.8rem)]";
 
   return (
@@ -114,13 +98,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
               </div>
             )
             : figure?.kind === "still" ? <div className="absolute inset-0" style={{ transform: "scale(calc(1 + var(--p) * 0.12))" }}><Still id={figure.id} priority className="object-[60%_50%]" /><div className="absolute inset-0 bg-night/30" /></div>
-            : figure?.kind === "screen" ? (
-              <div className="absolute inset-0 grid place-items-center max-lg:pb-[30svh] lg:left-[36%] lg:items-end lg:pb-[5svh]" style={{ transform: "translate3d(0, calc(var(--p) * -6%), 0) scale(calc(0.96 + var(--p) * 0.08))" }}>
-                {figure.id === "mobile"
-                  ? <div className="relative aspect-[390/844] h-[44svh] overflow-hidden rounded-[26px] border-[5px] border-[#22262b] shadow-[0_40px_90px_-40px_rgb(10_14_20/0.6)] lg:h-[74svh]"><Image src={SCREENS.mobile.src} alt={SCREENS.mobile.alt} fill priority sizes="400px" className="object-cover object-top" /></div>
-                  : <div className="relative aspect-[16/10] w-[90%] overflow-hidden rounded-[8px] shadow-[0_40px_90px_-40px_rgb(10_14_20/0.6)] lg:w-[100%] lg:translate-x-[4%]"><Image src={SCREENS[figure.id].src} alt={SCREENS[figure.id].alt} fill priority sizes="(min-width: 1024px) 66vw, 90vw" className="object-cover object-left-top" /></div>}
-              </div>
-            )
             : <RackClimb />
         }
       >

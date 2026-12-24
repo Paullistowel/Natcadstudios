@@ -24,8 +24,6 @@ export const DISCIPLINES = [
   "Product development",
   "Reverse engineering",
   "Technical documentation",
-  "Software engineering",
-  "UI/UX design",
 ] as const;
 
 export const PROJECT_CATEGORIES = [
@@ -47,7 +45,6 @@ export const PROJECT_TYPES = [
   { key: "ROBOTICS", label: "Robotics" },
   { key: "MATERIAL_ANALYSIS", label: "Material analysis" },
   { key: "BIOMEDICAL", label: "Biomedical engineering" },
-  { key: "SOFTWARE", label: "Software" },
 ] as const;
 
 export const BUDGET_RANGES = ["Under £2,500", "£2,500 – £10,000", "£10,000 – £50,000", "£50,000+", "Not sure yet"] as const;

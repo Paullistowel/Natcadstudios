@@ -63,7 +63,7 @@ export function Industries() {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_70%_50%,#1c2126,transparent_70%)]" />
       <Reveal className="lp-wrap lp-sec relative grid gap-x-[5vw] gap-y-14 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-4">
-          <Eyebrow n="07" dark>Industries</Eyebrow>
+          <Eyebrow n="06" dark>Industries</Eyebrow>
           <h2 id="lp-ind" data-in className="lp-h2 mt-6">Ten sectors, one method</h2>
           <p data-in className="lp-lead mt-6 max-w-[38ch] text-white/75">Loads, materials and standards change from one industry to the next. Our way of modelling, checking and documenting does not.</p>
           <Link data-in href="/industries" className="lp-btn lp-btn-line mt-8">All industries <ArrowUpRight className="size-[18px]" aria-hidden /></Link>

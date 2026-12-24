@@ -19,19 +19,19 @@ const S = (slug: string) => `/services/${slug}`;
 type Group = { n: string; title: string; text: string; src: string; alt: string; fit: string; items: [string, string][]; wide?: boolean };
 const GROUPS: Group[] = [
   {
-    n: "01", title: "Software development", wide: true, src: SCREENS.library.src, alt: SCREENS.library.alt, fit: "object-left-top",
-    text: "Applications, systems and integrations written for the way your organisation works.",
-    items: [["Custom software", S("custom-software-engineering")], ["Web applications", S("web-application-development")], ["Mobile applications", S("mobile-application-development")], ["Enterprise software", S("enterprise-software-solutions")], ["APIs and integrations", S("api-development-integrations")], ["Digital product engineering", S("digital-product-engineering")]],
+    n: "01", title: "3D CAD and product design", wide: true, src: still("reel-bevel"), alt: STILLS["reel-bevel"], fit: "object-center",
+    text: "Parts and assemblies that a workshop can make and an engineer can check.",
+    items: [["3D CAD modelling", S("cad-modelling-mechanical-design")], ["Product development", S("product-design-development")], ["Assembly modelling", S("assembly-modelling-exploded-views")], ["Reverse engineering", S("reverse-engineering")], ["Product optimisation", S("product-optimisation")], ["Technical consulting", S("technical-consulting")]],
   },
   {
-    n: "02", title: "CAD and engineering", src: still("reel-bevel"), alt: STILLS["reel-bevel"], fit: "object-center",
-    text: "Parts, assemblies and drawings that a workshop can make and an engineer can check.",
-    items: [["3D CAD modelling", S("cad-modelling-mechanical-design")], ["Product development", S("product-design-development")], ["Assembly modelling", S("assembly-modelling-exploded-views")], ["Engineering drawings", S("technical-drawings-documentation")], ["Structural simulation", S("structural-fea")], ["Reverse engineering", S("reverse-engineering")]],
+    n: "02", title: "Simulation and validation", src: SCREENS.results.src, alt: SCREENS.results.alt, fit: "object-[62%_50%]",
+    text: "Stress, heat and vibration studies with recorded inputs and limits.",
+    items: [["Structural FEA", S("structural-fea")], ["Thermal analysis", S("thermal-analysis")], ["Modal analysis", S("modal-analysis")], ["Design validation", S("design-validation")]],
   },
   {
-    n: "03", title: "Digital and technology", src: still("reel-device"), alt: STILLS["reel-device"], fit: "object-center",
-    text: "Design, advice and visual communication for technical products and teams.",
-    items: [["UI and UX design", S("ui-ux-design")], ["Digital transformation", S("digital-transformation")], ["Technical consulting", S("technical-consulting")], ["Engineering visualisation", S("engineering-visualisation")]],
+    n: "03", title: "Drawings and visualisation", src: still("reel-device"), alt: STILLS["reel-device"], fit: "object-center",
+    text: "Drawings, reports, renders and animation made from the CAD model.",
+    items: [["Engineering drawings", S("technical-drawings-documentation")], ["Engineering visualisation", S("engineering-visualisation")], ["Reports and visualisation", S("engineering-reports-visualisation")]],
   },
 ];
 
@@ -98,7 +98,7 @@ export function Services() {
           <p className="lp-eyebrow text-white/75 lg:col-span-12"><span className="hex-dot" style={{ color: "var(--cta)" }} /><span className="n">03</span>Services</p>
           <h2 id="lp-services" className="lp-h2 lg:col-span-7">What we do</h2>
           <div className="lg:col-span-5">
-            <p className="lp-lead max-w-[44ch] text-white/70">Three disciplines that usually sit in separate companies. Buy one, or have us run them together.</p>
+            <p className="lp-lead max-w-[44ch] text-white/70">Design, simulation and documentation from one team. Buy one, or have us run them together.</p>
             <Link href="/services" className="lp-btn lp-btn-line mt-7">All services <ArrowRight className="size-[18px]" aria-hidden /></Link>
           </div>
         </div>

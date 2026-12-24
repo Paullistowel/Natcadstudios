@@ -6,7 +6,7 @@ export const SITE = {
   name: "Natcadstudios",
   /** Wordmark beside the logo. */
   mark: "natcad",
-  description: "A CAD engineering and software development agency. We design mechanical products, model them in 3D and build the software around them.",
+  description: "A 3D modelling, CAD and simulation agency. We design mechanical products, model them in 3D and test them in simulation.",
   contact: { email: "", phone: "", address: "" },
   socials: [
     { label: "LinkedIn", href: "" },

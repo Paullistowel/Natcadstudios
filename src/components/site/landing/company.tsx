@@ -15,12 +15,12 @@ import { model, render } from "@/content/models";
 import { SITE } from "@/content/site";
 import { gsap, useGSAP, whenMotionOK } from "@/lib/motion";
 
-const STATEMENT = `${SITE.name} is an engineering and technology partner for companies that build physical and digital products. We design the part, prove that it works, and write the software around it.`;
+const STATEMENT = `${SITE.name} is a 3D modelling, CAD and simulation studio for companies that build physical products. We design the part, model it in detail, and test it in simulation before it is made.`;
 
 const VALUE = [
-  { t: "The problem", d: "New products need a housing, a circuit board and an application. Split between suppliers, each part is late for a different reason." },
-  { t: "What we do", d: "We take the whole brief: mechanical design, analysis, drawings, interface and code, under one plan and one point of contact." },
-  { t: "What you get", d: "Files you own, software you can run, and a record of how each decision was reached." },
+  { t: "The problem", d: "New products need a design, an analysis and a set of drawings. Split between suppliers, each one is late for a different reason." },
+  { t: "What we do", d: "We take the whole brief: mechanical design, 3D models, simulation and drawings, under one plan and one point of contact." },
+  { t: "What you get", d: "CAD files you own, drawings you can build from, and a record of how each decision was reached." },
 ];
 
 // Close crops of parts from our own models, all rendered on the same dark ground.

@@ -1,5 +1,5 @@
 import type { Testimonial } from "@/components/ui/animated-testimonials";
-import { SCREENS, SHOT, still } from "@/content/film";
+import { SHOT, still } from "@/content/film";
 
 /**
  * Client testimonials. Add only real quotes, from real people, with their written permission to publish their
@@ -17,6 +17,4 @@ export const PROJECT_NOTES: Testimonial[] = [
     quote: "The case, the sensor tip and the circuit board were developed together, so the enclosure is shaped around the parts it carries." },
   { name: "Turbofan pod", designation: "Propulsion · Studio project", href: "/work/turbofan-propulsion-pod", src: still(SHOT.pod.poster, 960), alt: SHOT.pod.alt,
     quote: "An engine, nacelle and mount, shown through a transparent case so the inside of the assembly stays readable." },
-  { name: "Natcad platform", designation: "Software · Studio project", href: "/work/natcad-platform", src: SCREENS.results.src, alt: SCREENS.results.alt,
-    quote: "Our own web platform: clients open their models in the browser and see each result with the inputs and model revision that produced it." },
 ];

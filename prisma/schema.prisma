@@ -748,7 +748,7 @@ model Service {
   title        String
   summary      String
   body         String
-  group        String   // DESIGN | ANALYSIS | VALIDATION | DOCUMENTATION | SECTOR | SOFTWARE | DIGITAL
+  group        String   // DESIGN | ANALYSIS | VALIDATION | DOCUMENTATION | SECTOR
   /// IMPLEMENTED (platform executes it) | MANUAL (delivered by engineers with external tools) | PLANNED (future integration)
   availability String
   availabilityNote String? @map("availability_note")

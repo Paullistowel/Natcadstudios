@@ -1,7 +1,7 @@
 "use client";
 
 /*
- * 06 Selected projects. Patterns rebuilt on GSAP and CSS (no library code copied):
+ * 05 Selected projects. Patterns rebuilt on GSAP and CSS (no library code copied):
  *   Horizontal scroll gallery (21st.dev): on desktop the section holds while the projects travel past, with a progress
  *   bar and counter; on phones and with reduced motion it is an ordinary swipe row.
  *   "Focus Cards" (Aceternity UI): hovering one project dims the others.
@@ -12,7 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SCREENS, SHOT, type FilmClip } from "@/content/film";
+import { SHOT, type FilmClip } from "@/content/film";
 import { gsap, useGSAP, whenMotionOK } from "@/lib/motion";
 import { cn } from "@/components/ui/cn";
 import { ClipPreview } from "./clip-card";
@@ -22,8 +22,7 @@ const PROJECTS: Project[] = [
   { slug: "chimera-helicopter", title: "Chimera", kind: "Aerospace", text: "A compound helicopter modelled complete, from airframe to gear teeth.", tags: "Mechanical design · Assembly modelling · Film", media: SHOT.chimera, wide: true },
   { slug: "prosthetic-leg", title: "Prosthetic leg", kind: "Medical devices", text: "A below-knee prosthesis with a carbon foot and a sprung ankle.", tags: "Product development · CAD modelling", media: SHOT.prosthesis },
   { slug: "handheld-device", title: "Handheld device", kind: "Electronics", text: "Case, sensor tip and circuit board developed as one model.", tags: "Product development · Mechatronics", media: SHOT.device },
-  { slug: "natcad-platform", title: "Natcad platform", kind: "Software", text: "Our web platform for 3D review, simulation and client delivery.", tags: "Software engineering · UI/UX design", media: SCREENS.results, wide: true },
-  { slug: "turbofan-propulsion-pod", title: "Turbofan pod", kind: "Propulsion", text: "An engine, nacelle and mount, shown through a transparent case.", tags: "Mechanical design · Visualisation", media: SHOT.pod },
+  { slug: "turbofan-propulsion-pod", title: "Turbofan pod", kind: "Propulsion", text: "An engine, nacelle and mount, shown through a transparent case.", tags: "Mechanical design · Visualisation", media: SHOT.pod, wide: true },
   { slug: "bicycle", title: "Bicycle", kind: "Consumer products", text: "A complete bicycle, down to the chain links and spokes.", tags: "Product development · CAD modelling", media: SHOT.bicycle },
   { slug: "harp", title: "HARP", kind: "Medical devices", text: "A hand-worn device with five tubes running to finger caps.", tags: "Mechanical design · Product development", media: SHOT.harp },
 ];
@@ -58,7 +57,7 @@ export function Projects() {
     <section ref={root} aria-labelledby="lp-work" className="bg-white">
       <div data-stage className="lg:flex lg:h-[100svh] lg:flex-col lg:justify-center lg:pt-[var(--header-h)]">
         <div data-head className="lp-wrap grid gap-x-10 gap-y-6 pt-[clamp(76px,9vw,150px)] lg:grid-cols-12 lg:items-end lg:pt-0">
-          <p className="lp-eyebrow text-ink-2 lg:col-span-12"><span className="hex-dot" style={{ color: "var(--cta)" }} /><span className="n">06</span>Work</p>
+          <p className="lp-eyebrow text-ink-2 lg:col-span-12"><span className="hex-dot" style={{ color: "var(--cta)" }} /><span className="n">05</span>Work</p>
           <h2 id="lp-work" className="lp-h2 lg:col-span-6">Selected projects</h2>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-5 lg:col-span-6 lg:justify-end">
             <div className="hidden items-center gap-4 lg:flex" aria-hidden>

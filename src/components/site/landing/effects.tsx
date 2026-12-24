@@ -2,29 +2,14 @@
 
 /*
  * Motion patterns adapted from 21st.dev community components, rebuilt on GSAP + CSS (no extra packages):
- *   ContainerScroll  ← "Container Scroll Animation" by Manu Arora (Aceternity UI): a frame tilts in 3D and settles flat on scroll.
  *   ScrollExpand     ← "Scroll media expansion hero" by Arunachalam: media grows from an inset frame to full width on scroll.
  *   Spotlight        ← "Spotlight Card" by Hossain Jahed (Moderato): a glow follows the pointer, driven by CSS variables.
- *   Marquee          ← "Edge Blur Marquee Hero" by Cycloto: an endless row that fades out at both edges.
  * Each one is complete and static under reduced motion.
  */
 
 import { useEffect, useRef } from "react";
 import { gsap, ScrollTrigger, useGSAP, whenMotionOK } from "@/lib/motion";
 import { cn } from "@/components/ui/cn";
-
-export function ContainerScroll({ children, className }: { children: React.ReactNode; className?: string }) {
-  const root = useRef<HTMLDivElement>(null);
-  useGSAP(() => whenMotionOK(() => {
-    const card = root.current!.querySelector<HTMLElement>("[data-tilt]")!;
-    gsap.fromTo(card, { rotationX: 24, scale: 0.9, yPercent: 4 }, { rotationX: 0, scale: 1, yPercent: 0, ease: "none", scrollTrigger: { trigger: root.current, start: "top 95%", end: "top 15%", scrub: 0.6 } });
-  }), { scope: root });
-  return (
-    <div ref={root} className={cn("[perspective:1400px]", className)}>
-      <div data-tilt className="origin-[50%_0%] will-change-transform [transform-style:preserve-3d]">{children}</div>
-    </div>
-  );
-}
 
 export function ScrollExpand({ children, className, from = 0.62 }: { children: React.ReactNode; className?: string; from?: number }) {
   const root = useRef<HTMLDivElement>(null);
@@ -49,15 +34,6 @@ export function Spotlight({ children, className, as: Tag = "div", tone = "dark" 
     return () => el.removeEventListener("pointermove", move);
   }, []);
   return <Tag ref={ref as never} className={cn("spot relative isolate overflow-hidden", tone === "light" ? "spot-light" : "spot-dark", className)}>{children}</Tag>;
-}
-
-export function Marquee({ items, className }: { items: string[]; className?: string }) {
-  const row = [...items, ...items];
-  return (
-    <div className={cn("marquee overflow-hidden", className)} aria-label={items.join(", ")} role="group">
-      <ul aria-hidden className="marquee-track flex w-max">{row.map((t, i) => <li key={i} className="flex items-center gap-10 whitespace-nowrap pr-10">{t}<span className="size-2 rotate-45 border border-current opacity-50" /></li>)}</ul>
-    </div>
-  );
 }
 
 /** A hairline that fills as the reader moves through a list: progress without hijacking the scroll. */

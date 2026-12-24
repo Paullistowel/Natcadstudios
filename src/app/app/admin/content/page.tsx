@@ -37,7 +37,7 @@ function ServiceFields({ s, p }: { s?: Service; p: string }) {
         <Field tone="studio" label="Slug" required htmlFor={`${p}-s`}><Input tone="studio" id={`${p}-s`} name="slug" defaultValue={s?.slug} /></Field>
         <Field tone="studio" label="Group" htmlFor={`${p}-g`}>
           <Select tone="studio" id={`${p}-g`} name="group" defaultValue={s?.group ?? "DESIGN"}>
-            {["DESIGN", "ANALYSIS", "VALIDATION", "DOCUMENTATION", "SECTOR", "SOFTWARE", "DIGITAL"].map((g) => <option key={g} value={g}>{human(g)}</option>)}
+            {["DESIGN", "ANALYSIS", "VALIDATION", "DOCUMENTATION", "SECTOR"].map((g) => <option key={g} value={g}>{human(g)}</option>)}
           </Select>
         </Field>
         <Field tone="studio" label="Availability" hint="Implemented only if the platform runs it" htmlFor={`${p}-a`}>

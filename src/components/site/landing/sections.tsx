@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { SCREENS, SHOT } from "@/content/film";
+import { SHOT } from "@/content/film";
 import { FilmLoop } from "@/components/brand/film-loop";
 import { cn } from "@/components/ui/cn";
 import { BackgroundCubesGrid } from "@/components/ui/background-cubes-grid";
-import { ContainerScroll, Marquee, ProgressRail, Settle, Spotlight } from "./effects";
+import { ProgressRail, Settle, Spotlight } from "./effects";
 import { Reveal } from "./reveal";
 import type { Evidence } from "./data";
 
@@ -30,7 +30,7 @@ export function Engineering({ viewer, evidence }: { viewer: React.ReactNode; evi
     <section aria-labelledby="lp-eng" data-header-theme="dark" className="theme-night relative !bg-[#14171b]">
       <div aria-hidden className="grid-ground pointer-events-none absolute inset-x-0 top-0 h-[90svh]" />
       <Reveal className="lp-wrap lp-sec relative">
-        <Eyebrow n="05" dark>CAD and 3D</Eyebrow>
+        <Eyebrow n="04" dark>CAD and 3D</Eyebrow>
         <div className="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
           <h2 id="lp-eng" className="lp-h2 text-white lg:col-span-7">Engineering you can take apart</h2>
           <p className="lp-lead max-w-[44ch] text-white/80 lg:col-span-5">This gearbox is a live CAD model with 51 components. Turn it, then separate the parts to see how it is built.</p>
@@ -56,71 +56,15 @@ export function Engineering({ viewer, evidence }: { viewer: React.ReactNode; evi
   );
 }
 
-/* ── Software ────────────────────────────────────────────────────────────────────────────────────────────────── */
-
-const SOFTWARE = [
-  { t: "3D in the browser", d: "Assemblies of several hundred parts open without a plug-in, with sectioning and measurement." },
-  { t: "Background computing", d: "Simulations are queued, run on separate workers and report their progress." },
-  { t: "Accounts and permissions", d: "Clients, engineers and administrators each see only what they are allowed to." },
-  { t: "Tested before release", d: "Automated tests cover access rules, project workflows and calculations." },
-];
-
-const NOTES = [
-  { t: "Assemblies open in the browser", at: "left-[-2%] top-[22%]" },
-  { t: "Every part named and numbered", at: "right-[-3%] top-[8%]" },
-  { t: "Section, measure, explode", at: "left-[18%] bottom-[9%]" },
-];
-
-const STACK = ["TypeScript", "React", "Next.js", "Three.js", "WebGL", "Python", "FastAPI", "PostgreSQL", "Prisma", "Gmsh", "SOLIDWORKS", "Tailwind CSS"];
-
-export function Software() {
-  return (
-    <section aria-labelledby="lp-soft" className="overflow-hidden bg-[#f5f4f1]">
-      <Reveal className="lp-wrap lp-sec !pb-0">
-        <Eyebrow n="04">Software</Eyebrow>
-        <div className="mt-6 grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
-          <h2 id="lp-soft" className="lp-h2 lg:col-span-7">Software we designed and built ourselves</h2>
-          <div className="lg:col-span-5">
-            <p className="lp-lead max-w-[46ch] text-ink-2">These are screens from our own platform, not mock-ups. Clients use it to review models, follow a project and collect files.</p>
-            <Link href="/studio" className="lp-btn lp-btn-ink mt-7">Open the live Studio <ArrowUpRight className="size-[18px]" aria-hidden /></Link>
-          </div>
-        </div>
-        <ContainerScroll className="relative mt-12 pb-[12vw] lg:mt-20 lg:pb-[6vw]">
-          <div className="relative lg:mx-auto lg:w-[88%]">
-            <div className="lp-frame aspect-[16/10] border border-ink/10 shadow-[0_50px_100px_-50px_rgb(15_20_26/0.6)]"><Image src={SCREENS.studio.src} alt={SCREENS.studio.alt} fill sizes="(min-width: 1024px) 82vw, 100vw" className="object-cover object-top" /></div>
-            {NOTES.map((n, i) => <span key={n.t} data-in="pop" data-delay={0.25 + i * 0.15} className={cn("soft-note absolute hidden items-center gap-2.5 rounded-full bg-white/90 py-2 pl-2.5 pr-4 text-[14px] font-medium text-ink shadow-[0_18px_40px_-18px_rgb(15_20_26/0.5)] ring-1 ring-ink/10 backdrop-blur md:flex", n.at)}><span className="soft-dot" />{n.t}</span>)}
-          </div>
-          <div className="lp-frame absolute bottom-0 right-0 aspect-[390/800] w-[30%] border-[3px] border-[#22262b] shadow-[0_40px_80px_-30px_rgb(15_20_26/0.6)] !rounded-[18px] sm:w-[22%] lg:right-[2%] lg:w-[16%] lg:!rounded-[26px] lg:border-[6px]"><Image src={SCREENS.mobile.src} alt={SCREENS.mobile.alt} fill sizes="(min-width: 1024px) 18vw, 30vw" className="object-cover object-top" /></div>
-        </ContainerScroll>
-        <ul className="mt-14 grid border-t border-ink/15 sm:grid-cols-2 lg:mt-20 lg:grid-cols-4">
-          {SOFTWARE.map((e, i) => (
-            <Spotlight as="li" tone="light" key={e.t} className={cn("border-b border-ink/15 px-0 py-8 sm:px-6 lg:min-h-[250px] lg:border-b-0 lg:px-8 lg:py-10", i > 0 && "lg:border-l", i % 2 === 1 && "sm:border-l")}>
-              <span data-in className="block">
-                <span className="font-mono text-[13px] text-mist">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="mt-6 text-[20px] font-medium tracking-[-0.02em]">{e.t}</h3>
-                <p className="mt-3 max-w-[36ch] text-[16px] leading-[1.55] text-ink-2">{e.d}</p>
-              </span>
-            </Spotlight>
-          ))}
-        </ul>
-      </Reveal>
-      <div className="border-y border-ink/15 py-6 text-[clamp(1.2rem,1.8vw,1.9rem)] font-medium tracking-[-0.03em] text-ink-2 lg:mt-0">
-        <span className="sr-only">Built with: </span><Marquee items={STACK} />
-      </div>
-      <div className="h-[clamp(60px,6vw,110px)]" />
-    </section>
-  );
-}
-
 /* ── Process ─────────────────────────────────────────────────────────────────────────────────────────────────── */
 
 const STEPS = [
   { t: "Discovery and consultation", d: "We read your brief, ask what is missing and discuss what success looks like.", out: "Agreed problem" },
   { t: "Research and planning", d: "Requirements, limits, schedule and cost are written down. Nothing starts until you approve.", out: "Scope and quotation" },
-  { t: "Design and engineering", d: "Concepts become CAD models, interface designs and system architecture.", out: "Reviewed designs" },
-  { t: "Development and implementation", d: "Detailed models, drawings and working software, delivered in stages you can see.", out: "Working versions" },
-  { t: "Testing and refinement", d: "Analysis, physical tests and software tests are compared with the requirements.", out: "Test evidence" },
-  { t: "Delivery and support", d: "You receive the files, code and documents, and help putting them to use.", out: "Released files" },
+  { t: "Design and engineering", d: "Concepts become CAD models, with materials and dimensions chosen for how the part is made.", out: "Reviewed designs" },
+  { t: "Detailed modelling", d: "Parts, assemblies and drawings are completed and shared in stages you can see.", out: "Models and drawings" },
+  { t: "Simulation and refinement", d: "Analysis and any physical tests are compared with the requirements.", out: "Test evidence" },
+  { t: "Delivery and support", d: "You receive the CAD files, drawings and reports, and help putting them to use.", out: "Released files" },
 ];
 
 export function Process() {
@@ -128,7 +72,7 @@ export function Process() {
     <section aria-labelledby="lp-process" className="bg-white">
       <Reveal className="lp-wrap lp-sec grid gap-x-[6vw] gap-y-12 lg:grid-cols-12">
         <div className="lg:col-span-4"><div className="lg:sticky lg:top-[calc(var(--header-h)+5vh)]">
-          <Eyebrow n="08">Process</Eyebrow>
+          <Eyebrow n="07">Process</Eyebrow>
           <h2 id="lp-process" className="lp-h2 mt-6">How we work</h2>
           <p className="lp-lead mt-6 max-w-[34ch] text-ink-2">Six stages. Each one ends with something you can review.</p>
           <Link href="/process" className="lp-btn lp-btn-ink mt-8">The process in detail</Link>
@@ -151,10 +95,10 @@ export function Process() {
 
 const WHY = [
   { t: "Engineering precision", d: "We work to dimensions, tolerances and written limits." },
-  { t: "Technical depth", d: "The same team can model a gearbox and write the software that displays it." },
+  { t: "Technical depth", d: "The same team can model a gearbox and analyse the loads it carries." },
   { t: "Custom solutions", d: "Work is scoped to your problem. You do not pay for a template." },
   { t: "Professional execution", d: "Written scope, staged reviews and clear ownership of every file." },
-  { t: "Design and code together", d: "Mechanical, electronic and software decisions are made in one plan." },
+  { t: "Design and simulation together", d: "Shape, material and strength are decided in one plan." },
   { t: "Quality you can check", d: "Results come with their inputs, tests and limits, so you can verify them." },
 ];
 
@@ -164,8 +108,8 @@ export function Why() {
       <BackgroundCubesGrid className="-z-10 [mask-image:radial-gradient(ellipse_75%_65%_at_70%_18%,#000_25%,transparent_78%)]" />
       <Reveal className="lp-wrap lp-sec">
         <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7"><Eyebrow n="09">Why us</Eyebrow><h2 id="lp-why" data-in className="lp-h2 mt-6 max-w-[18ch]">Why companies choose one team for both</h2></div>
-          <p data-in className="lp-lead max-w-[40ch] text-ink-2 lg:col-span-5">Fewer hand-offs between suppliers means fewer gaps between the part, the drawing and the software.</p>
+          <div className="lg:col-span-7"><Eyebrow n="08">Why us</Eyebrow><h2 id="lp-why" data-in className="lp-h2 mt-6 max-w-[18ch]">Why companies choose one engineering team</h2></div>
+          <p data-in className="lp-lead max-w-[40ch] text-ink-2 lg:col-span-5">Fewer hand-offs between suppliers means fewer gaps between the model, the analysis and the drawing.</p>
         </div>
         <ul className="mt-14 grid border-l border-t border-ink/20 sm:grid-cols-2 lg:mt-20 lg:grid-cols-3">
           {WHY.map((w, i) => (

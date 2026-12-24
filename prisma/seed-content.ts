@@ -22,7 +22,7 @@ const db = new PrismaClient();
 const body = (...blocks: string[]) => blocks.join("\n\n");
 const list = (...items: string[]) => items.map((i) => `- ${i}`).join("\n");
 
-type Group = "DESIGN" | "ANALYSIS" | "VALIDATION" | "DOCUMENTATION" | "SECTOR" | "SOFTWARE" | "DIGITAL";
+type Group = "DESIGN" | "ANALYSIS" | "VALIDATION" | "DOCUMENTATION" | "SECTOR";
 type Availability = "IMPLEMENTED" | "MANUAL" | "PLANNED";
 
 interface ServiceSeed {
@@ -42,154 +42,9 @@ const NOT_CERTIFIED = "Simulation alone does not certify that a part is safe.";
 // Services
 // ─────────────────────────────────────────────────────────────
 
-const SOFTWARE_NOTE = "Designed, built and tested by our software engineers.";
-const DIGITAL_NOTE = "Delivered by our designers and engineers, working with your team.";
+const ENGINEER_NOTE = "Delivered by our designers and engineers, working with your team.";
 
 const SERVICES: ServiceSeed[] = [
-  // SOFTWARE
-  {
-    slug: "custom-software-engineering",
-    title: "Custom software",
-    summary: "Software written for the way your business works.",
-    group: "SOFTWARE",
-    availability: "MANUAL",
-    availabilityNote: SOFTWARE_NOTE,
-    deliverables: ["Requirements and scope", "Working software", "Source code", "Automated tests", "Handover notes"],
-    body: body(
-      "We start with the task your team needs to complete, then build the smallest system that does it reliably.",
-      "## What we cover",
-      list("Internal tools and workflows", "Data capture and reporting", "Migration from spreadsheets or older systems", "Testing and release"),
-    ),
-  },
-  {
-    slug: "web-application-development",
-    title: "Web applications",
-    summary: "Secure browser applications for customers, partners and teams.",
-    group: "SOFTWARE",
-    availability: "MANUAL",
-    availabilityNote: SOFTWARE_NOTE,
-    deliverables: ["Interface design", "Web application", "User accounts and roles", "Automated tests", "Deployment guide"],
-    body: body(
-      "Our own platform is a web application: accounts, permissions, file handling, background work and live 3D, all in the browser.",
-      "## Typical work",
-      list("Client and supplier portals", "Dashboards", "Booking and ordering systems", "3D viewers and configurators"),
-    ),
-  },
-  {
-    slug: "mobile-application-development",
-    title: "Mobile applications",
-    summary: "Apps for phones and tablets, designed for real working conditions.",
-    group: "SOFTWARE",
-    availability: "MANUAL",
-    availabilityNote: SOFTWARE_NOTE,
-    deliverables: ["Clickable prototype", "iOS and Android app", "Connected services", "Test records", "Release support"],
-    body: body(
-      "We design for the setting first: one hand free, weak signal, bright light or gloves.",
-      "## What we agree early",
-      list("Devices and platforms", "Offline behaviour", "Sign-in and data storage", "Store release and updates"),
-    ),
-  },
-  {
-    slug: "enterprise-software-solutions",
-    title: "Enterprise software",
-    summary: "Systems that hold up across departments, roles and sites.",
-    group: "SOFTWARE",
-    availability: "MANUAL",
-    availabilityNote: SOFTWARE_NOTE,
-    deliverables: ["System design", "Role and access model", "Core application", "Audit records", "Operations guide"],
-    body: body(
-      "Larger systems fail at the joins. We define ownership of data, access rules and records before building screens.",
-      "## Built in from the start",
-      list("Role-based access", "Audit history", "Backups and recovery", "Staged rollout"),
-    ),
-  },
-  {
-    slug: "api-development-integrations",
-    title: "APIs and integrations",
-    summary: "Reliable connections between the systems you already use.",
-    group: "SOFTWARE",
-    availability: "MANUAL",
-    availabilityNote: SOFTWARE_NOTE,
-    deliverables: ["Interface specification", "API or connector", "Monitoring", "Error handling", "Developer documentation"],
-    body: body(
-      "We document the contract between two systems first, so either side can change without breaking the other.",
-      "## Common connections",
-      list("Business and accounting systems", "CAD and product data", "Payments and messaging", "Machine and sensor data"),
-    ),
-  },
-  {
-    slug: "digital-product-engineering",
-    title: "Digital product engineering",
-    summary: "Software and hardware for one product, planned together.",
-    group: "SOFTWARE",
-    availability: "MANUAL",
-    availabilityNote: SOFTWARE_NOTE,
-    deliverables: ["Product roadmap", "Prototype", "Electronics and enclosure model", "Connected software", "Test plan"],
-    body: body(
-      "When a product has a housing, a circuit board and an app, decisions in one affect the others. We keep them in one plan.",
-      "## Stages",
-      list("Concept and feasibility", "Prototype", "Pilot", "Production release"),
-    ),
-  },
-
-  // DIGITAL
-  {
-    slug: "ui-ux-design",
-    title: "UI and UX design",
-    summary: "Interfaces that people understand the first time.",
-    group: "DIGITAL",
-    availability: "MANUAL",
-    availabilityNote: DIGITAL_NOTE,
-    deliverables: ["User flows", "Wireframes", "Interface design", "Clickable prototype", "Design system"],
-    body: body(
-      "We design around the tasks people repeat most, and test the difficult screens before any code is written.",
-      "## How we work",
-      list("Interviews and task review", "Flows and wireframes", "Visual design", "Usability checks"),
-    ),
-  },
-  {
-    slug: "digital-transformation",
-    title: "Digital transformation",
-    summary: "Moving paper, spreadsheets and disconnected files into one system.",
-    group: "DIGITAL",
-    availability: "MANUAL",
-    availabilityNote: DIGITAL_NOTE,
-    deliverables: ["Process review", "Priority plan", "Pilot", "Data migration", "Training material"],
-    body: body(
-      "We change one process at a time and measure whether it helped before moving to the next.",
-      "## Where we start",
-      list("Drawings and document control", "Requests and approvals", "Inspection and test records", "Reporting"),
-    ),
-  },
-  {
-    slug: "technical-consulting",
-    title: "Technical consulting",
-    summary: "Independent engineering and software advice before you commit.",
-    group: "DIGITAL",
-    availability: "MANUAL",
-    availabilityNote: DIGITAL_NOTE,
-    deliverables: ["Findings report", "Options with trade-offs", "Cost and risk notes", "Recommended plan"],
-    body: body(
-      "You receive a written recommendation, with the reasons and the alternatives we rejected.",
-      "## We can review",
-      list("Product concepts", "CAD and data practices", "Software architecture", "Supplier proposals"),
-    ),
-  },
-  {
-    slug: "engineering-visualisation",
-    title: "Engineering visualisation",
-    summary: "Renders, animation and interactive 3D from your CAD data.",
-    group: "DIGITAL",
-    availability: "MANUAL",
-    availabilityNote: DIGITAL_NOTE,
-    deliverables: ["Still renders", "Exploded animation", "Product film", "Interactive web model"],
-    body: body(
-      "Everything is made from the engineering model, so the picture and the product agree.",
-      "## Used for",
-      list("Product launches", "Sales and tenders", "Assembly and service guides", "Training"),
-    ),
-  },
-
   // DESIGN
   {
     slug: "cad-modelling-mechanical-design",
@@ -247,6 +102,21 @@ const SERVICES: ServiceSeed[] = [
       "## Sources",
       list("Legacy drawings", "Point clouds and meshes", "Measured parts", "Photographs and mating parts"),
       "You receive clean parametric geometry, not a fitted mesh.",
+    ),
+  },
+
+  {
+    slug: "technical-consulting",
+    title: "Technical consulting",
+    summary: "Independent engineering advice before you commit.",
+    group: "DESIGN",
+    availability: "MANUAL",
+    availabilityNote: ENGINEER_NOTE,
+    deliverables: ["Findings report", "Options with trade-offs", "Cost and risk notes", "Recommended plan"],
+    body: body(
+      "You receive a written recommendation, with the reasons and the alternatives we rejected.",
+      "## We can review",
+      list("Product concepts", "CAD and data practices", "Materials and manufacture", "Supplier proposals"),
     ),
   },
 
@@ -467,6 +337,20 @@ const SERVICES: ServiceSeed[] = [
       "## Each report records",
       list("Model revision and file hash", "Loads, supports and material", "Mesh and solver version", "Assumptions and limits"),
       NOT_CERTIFIED,
+    ),
+  },
+  {
+    slug: "engineering-visualisation",
+    title: "Engineering visualisation",
+    summary: "Renders, animation and interactive 3D from your CAD data.",
+    group: "DOCUMENTATION",
+    availability: "MANUAL",
+    availabilityNote: ENGINEER_NOTE,
+    deliverables: ["Still renders", "Exploded animation", "Product film", "Interactive 3D model"],
+    body: body(
+      "Everything is made from the engineering model, so the picture and the product agree.",
+      "## Used for",
+      list("Product launches", "Sales and tenders", "Assembly and service guides", "Training"),
     ),
   },
 
@@ -927,21 +811,6 @@ const PORTFOLIO: PortfolioSeed[] = [
     deliverables: ["Assembly model", "Animation"],
   },
   {
-    slug: "natcad-platform",
-    modelSlug: null,
-    title: "Natcad platform",
-    summary: "Our own web platform for 3D review, simulation and client delivery.",
-    industry: "mechanical-manufacturing",
-    disciplines: ["Software engineering", "UI/UX design"],
-    projectTypes: ["SOFTWARE", "PRODUCT_DEVELOPMENT"],
-    designation: OWN,
-    problem: "Let clients inspect engineering models, follow a project and collect files without installing CAD software.",
-    approach: "A web application with accounts and permissions, a browser 3D viewer, a simulation service that runs in the background, and a record of every action.",
-    testing: "Automated tests cover access rules, project workflows, geometry processing and the solver, which is checked against textbook solutions.",
-    findings: "A Natcadstudios product. This website runs on it.",
-    deliverables: ["Web application", "3D Studio", "Simulation service", "Client workspace"],
-  },
-  {
     slug: "l-bracket",
     modelSlug: "demo-l-bracket",
     title: "Solver study",
@@ -962,6 +831,12 @@ const PORTFOLIO: PortfolioSeed[] = [
 const RETIRED_PORTFOLIO = ["gearbox-assembly", "drone-arm", "implement-mount", "heat-sink", "gripper-finger", "cable-tray-bracket", "bone-plate"];
 /** Our own projects that changed slug. */
 const RENAMED = ["helicopter"];
+/** Software work is not something the studio offers. Entries published by earlier versions of this seed are deleted. */
+const RETIRED_SERVICES = [
+  "custom-software-engineering", "web-application-development", "mobile-application-development", "enterprise-software-solutions",
+  "api-development-integrations", "digital-product-engineering", "ui-ux-design", "digital-transformation",
+];
+const RETIRED_OWN = ["natcad-platform"];
 
 // ─────────────────────────────────────────────────────────────
 
@@ -1007,7 +882,10 @@ async function main() {
   }
   const retired = await db.portfolioProject.deleteMany({ where: { slug: { in: RETIRED_PORTFOLIO }, designation: "SYNTHETIC_DEMO" } });
 
-  await db.portfolioProject.deleteMany({ where: { slug: { in: RENAMED }, designation: OWN } });
+  await db.portfolioProject.deleteMany({ where: { slug: { in: [...RENAMED, ...RETIRED_OWN] }, designation: OWN } });
+
+  const dropped = await db.service.deleteMany({ where: { slug: { in: RETIRED_SERVICES } } });
+  if (dropped.count) console.log(`Removed ${dropped.count} retired services.`);
 
   console.log(`Seeded ${SERVICES.length} services, ${INDUSTRIES.length} industries, ${PORTFOLIO.length} portfolio projects.`);
   if (retired.count) console.log(`Removed ${retired.count} retired synthetic portfolio entries.`);

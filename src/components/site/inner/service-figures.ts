@@ -1,17 +1,9 @@
-import type { SCREENS, StillId } from "@/content/film";
+import type { StillId } from "@/content/film";
 
 /** Which figure opens each service page. Every one is an owner render, a film still or a recorded solver field. */
-export type ServiceFigure = { kind: "part"; slug: string } | { kind: "still"; id: StillId } | { kind: "field"; model: string } | { kind: "screen"; id: keyof typeof SCREENS };
+export type ServiceFigure = { kind: "part"; slug: string } | { kind: "still"; id: StillId } | { kind: "field"; model: string };
 
 const FIGURES: Record<string, ServiceFigure> = {
-  "custom-software-engineering": { kind: "screen", id: "jobs" },
-  "web-application-development": { kind: "screen", id: "studio" },
-  "mobile-application-development": { kind: "screen", id: "mobile" },
-  "enterprise-software-solutions": { kind: "screen", id: "library" },
-  "api-development-integrations": { kind: "screen", id: "results" },
-  "digital-product-engineering": { kind: "still", id: "reel-device" },
-  "ui-ux-design": { kind: "screen", id: "results" },
-  "digital-transformation": { kind: "screen", id: "library" },
   "technical-consulting": { kind: "still", id: "reel-bevel" },
   "engineering-visualisation": { kind: "still", id: "reel-pod" },
   "cad-modelling-mechanical-design": { kind: "part", slug: "swashplate-rotating-ring" },
@@ -44,8 +36,6 @@ const BY_GROUP: Record<string, ServiceFigure> = {
   ANALYSIS: { kind: "part", slug: "hp-compressor-rotor" },
   VALIDATION: { kind: "part", slug: "planetary-ring-gear" },
   DOCUMENTATION: { kind: "still", id: "outline-front" },
-  SOFTWARE: { kind: "screen", id: "studio" },
-  DIGITAL: { kind: "still", id: "reel-planetary" },
 };
 
 /** Null when no owner imagery fits the service. */

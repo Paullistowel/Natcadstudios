@@ -3,7 +3,7 @@ import { PROJECT_NOTES, TESTIMONIALS } from "@/content/testimonials";
 import { Eyebrow } from "./sections";
 import { Reveal } from "./reveal";
 
-/** 10 Testimonials. Real client quotes when there are any; until then, notes on the studio's own projects. */
+/** 09 Testimonials. Real client quotes when there are any; until then, notes on the studio's own projects. */
 export function Notes() {
   const real = TESTIMONIALS.length > 0;
   return (
@@ -11,7 +11,7 @@ export function Notes() {
       <Reveal className="lp-wrap lp-sec">
         <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <Eyebrow n="10">{real ? "Clients" : "From the studio"}</Eyebrow>
+            <Eyebrow n="09">{real ? "Clients" : "From the studio"}</Eyebrow>
             <h2 id="lp-notes" data-in className="lp-h2 mt-6 max-w-[18ch]">{real ? "What our clients say" : "Notes from the workbench"}</h2>
           </div>
           <p data-in className="lp-lead max-w-[40ch] text-ink-2 lg:col-span-5">
