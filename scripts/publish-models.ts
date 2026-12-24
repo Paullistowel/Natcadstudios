@@ -2,12 +2,13 @@
  * Publish the PUBLIC models of this machine's library to another deployment.
  *
  *   TARGET_DATABASE_URL=... S3_BUCKET=... S3_REGION=... S3_ENDPOINT=... S3_FORCE_PATH_STYLE=true S3_SSE=none \
- *     npx tsx scripts/publish-models.ts [--dry-run] [--skip-files]
+ *     npx tsx scripts/publish-models.ts [--dry-run] [--skip-files] [--open-viewers]
  *
  * Reads from DATABASE_URL + STORAGE_DIR (never written to) and writes to TARGET_DATABASE_URL + the S3 bucket.
  * Copies: public models without a project, their READY revisions, client-visible studies that succeeded, the materials
  * those use, and the viewer / result files. Never copies: private or project models, original CAD files, meshes, user
- * accounts, enquiries or reports. File visibility is kept as it is. Safe to re-run: rows are upserted by id.
+ * accounts, enquiries or reports. File visibility is kept as it is, unless
+ * --open-viewers is given: then every copied viewer file is public on the target, so visitors can open the model. Safe to re-run: rows are upserted by id.
  */
 import { Prisma, PrismaClient } from "@prisma/client";
 import { createHash } from "crypto";
@@ -17,6 +18,7 @@ import { createS3Driver, loadS3Config } from "../src/lib/storage/s3";
 
 const dryRun = process.argv.includes("--dry-run");
 const skipFiles = process.argv.includes("--skip-files");
+const openViewers = process.argv.includes("--open-viewers");
 const target = process.env.TARGET_DATABASE_URL;
 if (!target) throw new Error("Set TARGET_DATABASE_URL to the database to publish to.");
 
@@ -53,7 +55,7 @@ async function main() {
   const mb = (files.reduce((n, f) => n + f.size, 0) / 1048576).toFixed(1);
   console.log(`${models.length} models, ${revisions.length} revisions, ${studies.length} studies, ${results.length} results, ${materials.length} materials, ${files.length} files (${mb} MB)`);
   const hidden = files.filter((f) => f.visibility !== "PUBLIC");
-  if (hidden.length) console.log(`${hidden.length} files are marked private and stay private: ${hidden.map((f) => f.originalName).join(", ")}`);
+  if (hidden.length) console.log(`${hidden.length} files are marked private here and ${openViewers ? "become viewable on the target" : "stay private"}: ${hidden.map((f) => f.originalName).join(", ")}`);
   if (dryRun) return console.log("Dry run: nothing was written.");
 
   // Files first, so a model never appears before its geometry can be loaded.
@@ -77,7 +79,7 @@ async function main() {
       materialId.set(id, (await tx.material.upsert({ where: { name: m.name }, update: data, create: m })).id);
     }
     // Accounts are not copied, so references to local users are cleared.
-    for (const f of files) { const d = { ...f, uploadedById: null }; await tx.storedFile.upsert({ where: { id: f.id }, update: d, create: d }); }
+    for (const f of files) { const d = { ...f, uploadedById: null, visibility: openViewers && f.kind === "MODEL_VIEWER" ? "PUBLIC" : f.visibility }; await tx.storedFile.upsert({ where: { id: f.id }, update: d, create: d }); }
     for (const m of models) { const d = { ...m, createdById: null }; await tx.model.upsert({ where: { id: m.id }, update: d, create: d }); }
     for (const r of revisions) {
       const d = row({ ...r, createdById: null, lockedBy: null, lockedAt: null, processingLog: null }, ["bbox", "partTree", "integrity"]);
